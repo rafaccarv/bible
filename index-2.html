@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jesus My Fact</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --parchment: #f5e6c8;
+      --parchment-dark: #e8d5a3;
+      --parchment-shadow: #c9a96e;
+      --leather: #6b3a2a;
+      --leather-dark: #4a2518;
+      --leather-light: #8b5a3c;
+      --gold: #c8972b;
+      --gold-light: #e8c060;
+      --gold-bright: #ffd700;
+      --ink: #2a1a0e;
+      --ink-light: #4a3020;
+      --red-letter: #8b1a1a;
+      --spine: #3d1f10;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #1a0d05;
+      font-family: 'EB Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════ BACKGROUND ═══════════════ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, #3d1f1005 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, #6b3a2a08 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 60px,
+          rgba(200,151,43,0.03) 60px,
+          rgba(200,151,43,0.03) 61px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ═══════════════ INTRO ANIMATION ═══════════════ */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0603;
+      transition: opacity 0.8s ease;
+    }
+    #intro-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .book-scene {
+      perspective: 1200px;
+      width: 420px;
+      height: 560px;
+      position: relative;
+    }
+
+    .book {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: bookAppear 0.6s ease forwards;
+    }
+
+    @keyframes bookAppear {
+      from { opacity: 0; transform: translateY(40px) rotateX(10deg); }
+      to   { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    .book-spine {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 28px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--spine) 0%, #1a0a04 50%, var(--spine) 100%);
+      transform: translateX(-50%);
+      z-index: 10;
+      box-shadow: 0 0 20px rgba(200,151,43,0.3);
+      border-left: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+    }
+    .book-spine::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(90deg);
+      color: var(--gold);
+      font-size: 14px;
+      writing-mode: vertical-rl;
+      letter-spacing: 6px;
+    }
+
+    .book-cover-left, .book-cover-right {
+      position: absolute;
+      top: 0;
+      width: calc(50% - 14px);
+      height: 100%;
+      background: linear-gradient(135deg, var(--leather) 0%, var(--leather-dark) 60%, var(--leather) 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transform-origin: center;
+      transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .book-cover-left { left: 0; border-right: none; }
+    .book-cover-right { right: 0; border-left: none; }
+
+    .book-cover-left::before, .book-cover-right::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(200,151,43,0.4);
+      pointer-events: none;
+    }
+    .book-cover-left::after, .book-cover-right::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(200,151,43,0.2);
+      pointer-events: none;
+    }
+
+    .cover-ornament {
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 0.8;
+      font-family: 'Cinzel', serif;
+    }
+    .cover-title-main {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-bright);
+      font-size: 22px;
+      text-align: center;
+      line-height: 1.3;
+      padding: 0 12px;
+      text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    }
+    .cover-title-sub {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+    .cover-cross {
+      font-size: 48px;
+      color: var(--gold-bright);
+      text-shadow: 0 0 30px rgba(255,215,0,0.6);
+      margin-bottom: 12px;
+    }
+
+    .book.open .book-cover-left {
+      transform: rotateY(-145deg);
+    }
+    .book.open .book-cover-right {
+      transform: rotateY(145deg);
+    }
+
+    .book-pages {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      bottom: 4px;
+      width: calc(100% - 40px);
+      transform: translateX(-50%);
+      background: linear-gradient(90deg,
+        #e8d5a3 0%, #f0deb0 10%, #f5e6c8 50%, #f0deb0 90%, #e8d5a3 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.4s ease 0.8s;
+    }
+    .book.open .book-pages { opacity: 1; }
+
+    .pages-text {
+      font-family: 'EB Garamond', serif;
+      color: var(--ink);
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.8;
+      padding: 20px;
+      font-style: italic;
+    }
+    .pages-quote {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .intro-btn {
+      margin-top: 20px;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--leather-dark);
+      border: 2px solid var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      z-index: 9999;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(200,151,43,0.4);
+    }
+    .intro-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200,151,43,0.6);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-bright) 100%);
+    }
+    .intro-subtitle {
+      font-family: 'EB Garamond', serif;
+      color: rgba(200,151,43,0.7);
+      font-size: 13px;
+      font-style: italic;
+      text-align: center;
+      margin-top: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* ═══════════════ MAIN LAYOUT ═══════════════ */
+    #main-content {
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ═══════════════ HEADER ═══════════════ */
+    header {
+      background: linear-gradient(180deg, var(--leather-dark) 0%, var(--leather) 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 18px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-cross {
+      font-size: 36px;
+      color: var(--gold-bright);
+      text-shadow: 0 0 20px rgba(255,215,0,0.5);
+      line-height: 1;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 22px;
+      color: var(--gold-bright);
+      line-height: 1;
+      text-shadow: 0 0 15px rgba(255,215,0,0.3);
+    }
+
+    .logo-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      color: var(--parchment-shadow);
+      font-style: italic;
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
+
+    /* ═══════════════ LANGUAGE SWITCHER ═══════════════ */
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      padding: 6px 14px;
+      background: transparent;
+      border: 1px solid rgba(200,151,43,0.4);
+      color: var(--parchment-shadow);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-transform: uppercase;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: var(--gold);
+      border-color: var(--gold-bright);
+      color: var(--leather-dark);
+    }
+
+    /* ═══════════════ HERO SECTION ═══════════════ */
+    .hero {
+      background: linear-gradient(180deg,
+        var(--leather-dark) 0%,
+        #2d150a 40%,
+        #1a0d05 100%
+      );
+      padding: 60px 30px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,151,43,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-ornament {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 14px;
+      opacity: 0.8;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(32px, 6vw, 60px);
+      color: var(--gold-bright);
+      text-shadow: 0 0 40px rgba(255,215,0,0.3), 0 2px 0 rgba(0,0,0,0.5);
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      margin: 20px auto;
+      max-width: 500px;
+    }
+    .hero-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-divider-icon { color: var(--gold); font-size: 18px; }
+
+    .hero-verse {
+      font-family: 'EB Garamond', serif;
+      font-size: 18px;
+      color: var(--parchment);
+      font-style: italic;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+    .hero-verse-ref {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-top: 6px;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    /* ═══════════════ SEARCH & FILTER ═══════════════ */
+    .controls {
+      max-width: 900px;
+      margin: 30px auto 0;
+      padding: 0 30px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      background: rgba(245,230,200,0.05);
+      border: 1px solid rgba(200,151,43,0.35);
+      color: var(--parchment);
+      font-family: 'EB Garamond', serif;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input::placeholder { color: rgba(245,230,200,0.35); }
+    .search-input:focus { border-color: var(--gold); }
+
+    .count-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════ CARDS GRID ═══════════════ */
+    .cards-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 30px 60px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    /* ═══════════════ CARD ═══════════════ */
+    .card {
+      background: linear-gradient(145deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+      border: 1px solid var(--parchment-shadow);
+      position: relative;
+      padding: 28px 26px 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:
+        0 4px 20px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        inset 0 -1px 0 rgba(0,0,0,0.1);
+      cursor: default;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(200,151,43,0.15);
+      pointer-events: none;
+    }
+
+    /* Aged paper texture overlay */
+    .card-texture {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 28px,
+          rgba(180,140,80,0.06) 28px,
+          rgba(180,140,80,0.06) 29px
+        );
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) rotate(0.3deg);
+      box-shadow:
+        0 12px 40px rgba(0,0,0,0.4),
+        0 0 0 1px var(--gold),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: var(--parchment-shadow);
+      letter-spacing: 1px;
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .card-category {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--leather-dark);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .card-body {
+      font-family: 'EB Garamond', serif;
+      font-size: 15.5px;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    .card-ref {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(200,151,43,0.3);
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--red-letter);
+    }
+
+    .card.hidden { display: none; }
+
+    /* ═══════════════ FOOTER ═══════════════ */
+    footer {
+      background: var(--leather-dark);
+      border-top: 3px solid var(--gold);
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .footer-cross {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .footer-text {
+      font-family: 'EB Garamond', serif;
+      color: var(--parchment-shadow);
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .footer-brand {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* ═══════════════ SCROLL TO TOP ═══════════════ */
+    #scrollTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      background: var(--gold);
+      border: 2px solid var(--gold-bright);
+      color: var(--leather-dark);
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(200,151,43,0.5);
+    }
+    #scrollTop:hover { transform: translateY(-3px); background: var(--gold-bright); }
+    #scrollTop.visible { display: flex; }
+
+    /* ═══════════════ SECTION TITLE ═══════════════ */
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(20px, 3vw, 30px);
+      color: var(--gold-bright);
+      text-shadow: 0 0 20px rgba(255,215,0,0.2);
+    }
+    .section-ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .ornament-line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+    .ornament-sym { color: var(--gold); font-size: 14px; }
+
+    /* ═══════════════ RESPONSIVE ═══════════════ */
+    @media (max-width: 600px) {
+      .header-inner { padding: 14px 16px; }
+      .logo-title { font-size: 16px; }
+      .book-scene { width: 300px; height: 400px; }
+      .cover-title-main { font-size: 16px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .cards-section { padding: 24px 16px 40px; }
+      .controls { padding: 0 16px; }
+    }
+
+    /* ═══════════════ ANIMATIONS ═══════════════ */
+    .card {
+      animation: cardIn 0.5s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      font-family: 'EB Garamond', serif;
+      color: var(--parchment-shadow);
+      font-size: 20px;
+      font-style: italic;
+    }
+    .no-results span { color: var(--gold); font-size: 40px; display: block; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ INTRO / BOOK ANIMATION ═══════════════ -->
+<div id="intro-overlay">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <div class="book-scene">
+      <div class="book" id="theBook">
+        <div class="book-spine"></div>
+        <div class="book-cover-left">
+          <div class="cover-cross">✝</div>
+          <div class="cover-title-main">Jesus<br>My Fact</div>
+          <div class="cover-title-sub">Biblical Curiosities</div>
+        </div>
+        <div class="book-cover-right">
+          <div class="cover-ornament">✦ MCMXCVII ✦</div>
+          <br>
+          <div class="cover-ornament" style="font-size:9px;margin-top:8px;">Biblia Sacra<br>Protestant Edition</div>
+        </div>
+        <div class="book-pages">
+          <div class="pages-text pages-quote">"In the beginning was the Word,<br>and the Word was with God,<br>and the Word was God."</div>
+          <div class="pages-text" style="font-size:10px;">John 1:1</div>
+        </div>
+      </div>
+    </div>
+    <button class="intro-btn" onclick="openSite()">✦ Open the Book ✦</button>
+    <div class="intro-subtitle" id="intro-lang-hint">Discover 50 Biblical Curiosities · 6 Languages</div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+<div id="main-content">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="site-logo">
+        <span class="logo-cross">✝</span>
+        <div class="logo-text">
+          <span class="logo-title">Jesus My Fact</span>
+          <span class="logo-subtitle" data-i18n="tagline">Biblical Curiosities · Sola Scriptura</span>
+        </div>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-ornament">✦ &nbsp; Sola Scriptura &nbsp; ✦</span>
+    <h1 class="hero-title">Jesus My Fact</h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <span class="hero-divider-icon">✝</span>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-verse" data-i18n="hero_verse">"Thy word is a lamp unto my feet, and a light unto my path."</p>
+    <p class="hero-verse-ref">Psalms 119:105</p>
+  </section>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchBox" data-i18n-placeholder="search_placeholder" placeholder="Search curiosities…" oninput="filterCards()"/>
+    </div>
+    <div class="count-badge" id="countBadge">50 / 50</div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards-section">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="section_title">50 Biblical Curiosities</h2>
+      <div class="section-ornament">
+        <div class="ornament-line"></div>
+        <span class="ornament-sym">✦</span>
+        <span class="ornament-sym">✝</span>
+        <span class="ornament-sym">✦</span>
+        <div class="ornament-line right"></div>
+      </div>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-cross">✝</span>
+    <div class="footer-brand">Jesus My Fact</div>
+    <p class="footer-text" data-i18n="footer_text">
+      "For the word of God is living and powerful, and sharper than any two-edged sword." · Hebrews 4:12<br>
+      <br>Built with ❤ · Sola Scriptura · Protestant Bible · 66 Books
+    </p>
+  </footer>
+</div>
+
+<!-- SCROLL TOP -->
+<div id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DATA — 50 curiosidades em 6 idiomas
+   ═══════════════════════════════════════════════════════ */
+
+const curiosities = [
+  {
+    icon: "📖",
+    cat: { pt:"Estrutura", en:"Structure", es:"Estructura", fr:"Structure", it:"Struttura", ru:"Структура" },
+    title: { pt:"66 Livros Sagrados", en:"66 Sacred Books", es:"66 Libros Sagrados", fr:"66 Livres Sacrés", it:"66 Libri Sacri", ru:"66 Священных Книг" },
+    body: { pt:"A Bíblia Protestante contém exatamente 66 livros: 39 no Antigo Testamento e 27 no Novo Testamento, diferindo da Bíblia Católica que inclui livros deuterocanônicos.", en:"The Protestant Bible contains exactly 66 books: 39 in the Old Testament and 27 in the New Testament, differing from the Catholic Bible which includes deuterocanonical books.", es:"La Biblia Protestante contiene exactamente 66 libros: 39 en el Antiguo Testamento y 27 en el Nuevo Testamento, a diferencia de la Biblia Católica que incluye libros deuterocanónicos.", fr:"La Bible Protestante contient exactement 66 livres : 39 dans l'Ancien Testament et 27 dans le Nouveau Testament, contrairement à la Bible Catholique qui inclut des livres deutérocanoniques.", it:"La Bibbia Protestante contiene esattamente 66 libri: 39 nell'Antico Testamento e 27 nel Nuovo Testamento, diversamente dalla Bibbia Cattolica che include i libri deuterocanonici.", ru:"Протестантская Библия содержит ровно 66 книг: 39 в Ветхом Завете и 27 в Новом Завете, в отличие от Католической Библии, включающей второканонические книги." },
+    ref: "2 Timóteo 3:16"
+  },
+  {
+    icon: "📜",
+    cat: { pt:"História", en:"History", es:"Historia", fr:"Histoire", it:"Storia", ru:"История" },
+    title: { pt:"40 Autores Diferentes", en:"40 Different Authors", es:"40 Autores Diferentes", fr:"40 Auteurs Différents", it:"40 Autori Diversi", ru:"40 Разных Авторов" },
+    body: { pt:"Aproximadamente 40 autores diferentes escreveram a Bíblia ao longo de cerca de 1.500 anos. Eram reis, profetas, pescadores e médicos, todos inspirados pelo Espírito Santo.", en:"Approximately 40 different authors wrote the Bible over about 1,500 years. They were kings, prophets, fishermen, and doctors, all inspired by the Holy Spirit.", es:"Aproximadamente 40 autores diferentes escribieron la Biblia a lo largo de unos 1.500 años. Eran reyes, profetas, pescadores y médicos, todos inspirados por el Espíritu Santo.", fr:"Environ 40 auteurs différents ont écrit la Bible sur une période d'environ 1 500 ans. C'étaient des rois, des prophètes, des pêcheurs et des médecins, tous inspirés par le Saint-Esprit.", it:"Circa 40 autori diversi hanno scritto la Bibbia nel corso di circa 1.500 anni. Erano re, profeti, pescatori e medici, tutti ispirati dallo Spirito Santo.", ru:"Около 40 разных авторов писали Библию на протяжении примерно 1500 лет. Среди них были цари, пророки, рыбаки и врачи, все вдохновлённые Святым Духом." },
+    ref: "2 Pedro 1:21"
+  },
+  {
+    icon: "💧",
+    cat: { pt:"Versículo", en:"Verse", es:"Versículo", fr:"Verset", it:"Versetto", ru:"Стих" },
+    title: { pt:"O Versículo Mais Curto", en:"The Shortest Verse", es:"El Versículo Más Corto", fr:"Le Verset le Plus Court", it:"Il Versetto Più Breve", ru:"Самый Короткий Стих" },
+    body: { pt:"O versículo mais curto de toda a Bíblia é João 11:35 — 'Jesus chorou.' Com apenas duas palavras, revela a humanidade e compaixão do Filho de Deus diante da morte de Lázaro.", en:"The shortest verse in the entire Bible is John 11:35 — 'Jesus wept.' With only two words, it reveals the humanity and compassion of the Son of God before the death of Lazarus.", es:"El versículo más corto de toda la Biblia es Juan 11:35 — 'Jesús lloró.' Con solo dos palabras, revela la humanidad y compasión del Hijo de Dios ante la muerte de Lázaro.", fr:"Le verset le plus court de toute la Bible est Jean 11:35 — 'Jésus pleura.' En seulement deux mots, il révèle l'humanité et la compassion du Fils de Dieu face à la mort de Lazare.", it:"Il versetto più breve dell'intera Bibbia è Giovanni 11:35 — 'Gesù pianse.' Con sole due parole rivela l'umanità e la compassione del Figlio di Dio davanti alla morte di Lazzaro.", ru:"Самый короткий стих всей Библии — Иоанна 11:35: «Иисус заплакал». Всего два слова открывают человечность и сострадание Сына Божьего перед смертью Лазаря." },
+    ref: "João 11:35"
+  },
+  {
+    icon: "📏",
+    cat: { pt:"Versículo", en:"Verse", es:"Versículo", fr:"Verset", it:"Versetto", ru:"Стих" },
+    title: { pt:"O Versículo Mais Longo", en:"The Longest Verse", es:"El Versículo Más Largo", fr:"Le Verset le Plus Long", it:"Il Versetto Più Lungo", ru:"Самый Длинный Стих" },
+    body: { pt:"O versículo mais longo da Bíblia é Ester 8:9, com 90 palavras no texto hebraico original. Ele descreve o decreto do rei Assuero em favor dos judeus no Império Persa.", en:"The longest verse in the Bible is Esther 8:9, with 90 words in the original Hebrew text. It describes King Ahasuerus's decree in favor of the Jews in the Persian Empire.", es:"El versículo más largo de la Biblia es Ester 8:9, con 90 palabras en el texto hebreo original. Describe el decreto del rey Asuero en favor de los judíos en el Imperio Persa.", fr:"Le verset le plus long de la Bible est Esther 8:9, avec 90 mots dans le texte hébreu original. Il décrit le décret du roi Assuérus en faveur des Juifs dans l'Empire Perse.", it:"Il versetto più lungo della Bibbia è Ester 8:9, con 90 parole nel testo ebraico originale. Descrive il decreto del re Assuero a favore degli ebrei nell'Impero Persiano.", ru:"Самый длинный стих Библии — Есфирь 8:9, содержащий 90 слов в оригинальном еврейском тексте. Он описывает указ царя Артаксеркса в пользу евреев в Персидской империи." },
+    ref: "Ester 8:9"
+  },
+  {
+    icon: "🎵",
+    cat: { pt:"Livros", en:"Books", es:"Libros", fr:"Livres", it:"Libri", ru:"Книги" },
+    title: { pt:"O Livro Mais Longo", en:"The Longest Book", es:"El Libro Más Largo", fr:"Le Livre le Plus Long", it:"Il Libro Più Lungo", ru:"Самая Длинная Книга" },
+    body: { pt:"O livro dos Salmos é o mais longo da Bíblia, com 150 capítulos. É também o livro mais citado no Novo Testamento e serviu como hinário oficial de Israel e da igreja primitiva.", en:"The book of Psalms is the longest in the Bible, with 150 chapters. It is also the most quoted book in the New Testament and served as the official hymnal of Israel and the early church.", es:"El libro de los Salmos es el más largo de la Biblia, con 150 capítulos. Es también el libro más citado en el Nuevo Testamento y sirvió como himno oficial de Israel y la iglesia primitiva.", fr:"Le livre des Psaumes est le plus long de la Bible, avec 150 chapitres. C'est aussi le livre le plus cité dans le Nouveau Testament et il a servi d'hymnaire officiel d'Israël et de l'église primitive.", it:"Il libro dei Salmi è il più lungo della Bibbia, con 150 capitoli. È anche il libro più citato nel Nuovo Testamento e servì come innario ufficiale di Israele e della chiesa primitiva.", ru:"Книга Псалмов — самая длинная в Библии: 150 глав. Это также самая цитируемая книга в Новом Завете, служившая официальным сборником гимнов Израиля и ранней церкви." },
+    ref: "Salmos 1:1"
+  },
+  {
+    icon: "📌",
+    cat: { pt:"Livros", en:"Books", es:"Libros", fr:"Livres", it:"Libri", ru:"Книги" },
+    title: { pt:"O Livro Mais Curto", en:"The Shortest Book", es:"El Libro Más Corto", fr:"Le Livre le Plus Court", it:"Il Libro Più Breve", ru:"Самая Короткая Книга" },
+    body: { pt:"Obadias é o livro mais curto do Antigo Testamento, com apenas 21 versículos. No Novo Testamento, 3 João é o mais curto, com apenas 14 versículos e uma única folha no original grego.", en:"Obadiah is the shortest book of the Old Testament, with only 21 verses. In the New Testament, 3 John is the shortest, with only 14 verses and a single sheet in the original Greek.", es:"Abdías es el libro más corto del Antiguo Testamento, con solo 21 versículos. En el Nuevo Testamento, 3 Juan es el más corto, con solo 14 versículos y una sola hoja en el griego original.", fr:"Abdias est le livre le plus court de l'Ancien Testament, avec seulement 21 versets. Dans le Nouveau Testament, 3 Jean est le plus court, avec seulement 14 versets et une seule feuille en grec original.", it:"Abdia è il libro più breve dell'Antico Testamento, con soli 21 versetti. Nel Nuovo Testamento, 3 Giovanni è il più breve, con soli 14 versetti e un unico foglio nel greco originale.", ru:"Книга Авдия — самая короткая в Ветхом Завете: всего 21 стих. В Новом Завете самая короткая — 3-е Иоанна: 14 стихов и один лист в оригинальном греческом тексте." },
+    ref: "Abdias 1:1"
+  },
+  {
+    icon: "⏳",
+    cat: { pt:"Pessoas", en:"People", es:"Personas", fr:"Personnes", it:"Persone", ru:"Люди" },
+    title: { pt:"Matusalém: 969 Anos", en:"Methuselah: 969 Years", es:"Matusalén: 969 Años", fr:"Mathusalem : 969 Ans", it:"Matusalemme: 969 Anni", ru:"Мафусаил: 969 Лет" },
+    body: { pt:"Matusalém é o ser humano mais velho registrado na Bíblia, vivendo incríveis 969 anos. Ele era neto de Enoque e avô de Noé. Seu nome em hebraico significa 'homem do dardo'.", en:"Methuselah is the oldest human recorded in the Bible, living an incredible 969 years. He was the grandson of Enoch and grandfather of Noah. His name in Hebrew means 'man of the dart'.", es:"Matusalén es el ser humano más viejo registrado en la Biblia, viviendo increíbles 969 años. Era nieto de Enoc y abuelo de Noé. Su nombre en hebreo significa 'hombre de la jabalina'.", fr:"Mathusalem est l'être humain le plus âgé enregistré dans la Bible, ayant vécu 969 ans. Il était le petit-fils d'Énoch et le grand-père de Noé. Son nom en hébreu signifie 'homme du javelot'.", it:"Matusalemme è l'essere umano più longevo registrato nella Bibbia, con 969 anni. Era nipote di Enoc e nonno di Noè. Il suo nome in ebraico significa 'uomo del giavellotto'.", ru:"Мафусаил — самый долгоживущий человек в Библии: 969 лет. Он был внуком Еноха и дедом Ноя. На иврите его имя означает «человек копья»." },
+    ref: "Gênesis 5:27"
+  },
+  {
+    icon: "✝️",
+    cat: { pt:"Palavras", en:"Words", es:"Palabras", fr:"Mots", it:"Parole", ru:"Слова" },
+    title: { pt:"'Deus' Aparece ~4.000 Vezes", en:"'God' Appears ~4,000 Times", es:"'Dios' Aparece ~4.000 Veces", fr:"'Dieu' Apparaît ~4 000 Fois", it:"'Dio' Appare ~4.000 Volte", ru:"«Бог» встречается ~4000 Раз" },
+    body: { pt:"A palavra 'Deus' aparece aproximadamente 4.000 vezes na Bíblia. Já a palavra 'Senhor' é ainda mais frequente, aparecendo cerca de 7.000 vezes nos textos sagrados protestantes.", en:"The word 'God' appears approximately 4,000 times in the Bible. The word 'Lord' is even more frequent, appearing about 7,000 times in Protestant sacred texts.", es:"La palabra 'Dios' aparece aproximadamente 4.000 veces en la Biblia. La palabra 'Señor' es aún más frecuente, apareciendo unas 7.000 veces en los textos sagrados protestantes.", fr:"Le mot 'Dieu' apparaît environ 4 000 fois dans la Bible. Le mot 'Seigneur' est encore plus fréquent, apparaissant environ 7 000 fois dans les textes sacrés protestants.", it:"La parola 'Dio' appare circa 4.000 volte nella Bibbia. La parola 'Signore' è ancora più frequente, comparendo circa 7.000 volte nei testi sacri protestanti.", ru:"Слово «Бог» встречается в Библии около 4000 раз. Слово «Господь» ещё более частое — около 7000 раз в протестантских священных текстах." },
+    ref: "Gênesis 1:1"
+  },
+  {
+    icon: "🌊",
+    cat: { pt:"Lugares", en:"Places", es:"Lugares", fr:"Lieux", it:"Luoghi", ru:"Места" },
+    title: { pt:"Rio Jordão: 175 Menções", en:"Jordan River: 175 Mentions", es:"Río Jordán: 175 Menciones", fr:"Jourdain : 175 Mentions", it:"Fiume Giordano: 175 Menzioni", ru:"Река Иордан: 175 Упоминаний" },
+    body: { pt:"O Rio Jordão é mencionado 175 vezes na Bíblia. Testemunhou o batismo de Jesus, a travessia de Josué com os israelitas e as curas realizadas pelo profeta Eliseu.", en:"The Jordan River is mentioned 175 times in the Bible. It witnessed the baptism of Jesus, Joshua's crossing with the Israelites, and healings performed by the prophet Elisha.", es:"El Río Jordán es mencionado 175 veces en la Biblia. Fue testigo del bautismo de Jesús, el cruce de Josué con los israelitas y las curaciones realizadas por el profeta Eliseo.", fr:"Le Jourdain est mentionné 175 fois dans la Bible. Il a été témoin du baptême de Jésus, de la traversée de Josué avec les Israélites et des guérisons réalisées par le prophète Élisée.", it:"Il Fiume Giordano è menzionato 175 volte nella Bibbia. Ha assistito al battesimo di Gesù, all'attraversamento di Giosuè con gli israeliti e alle guarigioni del profeta Eliseo.", ru:"Река Иордан упоминается в Библии 175 раз. Она стала свидетелем крещения Иисуса, перехода Иисуса Навина с израильтянами и исцелений пророка Елисея." },
+    ref: "Mateus 3:13"
+  },
+  {
+    icon: "🏙️",
+    cat: { pt:"Lugares", en:"Places", es:"Lugares", fr:"Lieux", it:"Luoghi", ru:"Места" },
+    title: { pt:"Jerusalém: +800 Menções", en:"Jerusalem: +800 Mentions", es:"Jerusalén: +800 Menciones", fr:"Jérusalem : +800 Mentions", it:"Gerusalemme: +800 Menzioni", ru:"Иерусалим: +800 Упоминаний" },
+    body: { pt:"Jerusalém é a cidade mais mencionada na Bíblia, aparecendo mais de 800 vezes. É chamada de 'Cidade de Deus', 'Sião' e 'Cidade Santa', sendo o centro da história da salvação.", en:"Jerusalem is the most mentioned city in the Bible, appearing more than 800 times. It is called the 'City of God', 'Zion', and 'Holy City', being the center of the history of salvation.", es:"Jerusalén es la ciudad más mencionada en la Biblia, apareciendo más de 800 veces. Se la llama 'Ciudad de Dios', 'Sión' y 'Ciudad Santa', siendo el centro de la historia de la salvación.", fr:"Jérusalem est la ville la plus mentionnée dans la Bible, apparaissant plus de 800 fois. Elle est appelée 'Cité de Dieu', 'Sion' et 'Ville Sainte', étant le centre de l'histoire du salut.", it:"Gerusalemme è la città più menzionata nella Bibbia, comparendo più di 800 volte. È chiamata 'Città di Dio', 'Sion' e 'Città Santa', essendo il centro della storia della salvezza.", ru:"Иерусалим — самый упоминаемый город в Библии: более 800 раз. Он называется «Городом Бога», «Сионом» и «Святым Городом», являясь центром истории спасения." },
+    ref: "Salmos 122:3"
+  },
+  {
+    icon: "🌟",
+    cat: { pt:"Pessoas", en:"People", es:"Personas", fr:"Personnes", it:"Persone", ru:"Люди" },
+    title: { pt:"Lucas: Único Autor Gentio", en:"Luke: The Only Gentile Author", es:"Lucas: El Único Autor Gentil", fr:"Luc : Le Seul Auteur Gentil", it:"Luca: L'Unico Autore Gentile", ru:"Лука: Единственный Автор-Язычник" },
+    body: { pt:"Lucas é o único autor da Bíblia que não era judeu — era um médico grego convertido. Ele escreveu dois livros do Novo Testamento: o Evangelho de Lucas e o livro de Atos.", en:"Luke is the only non-Jewish author of the Bible — he was a converted Greek physician. He wrote two books of the New Testament: the Gospel of Luke and the book of Acts.", es:"Lucas es el único autor de la Biblia que no era judío — era un médico griego convertido. Escribió dos libros del Nuevo Testamento: el Evangelio de Lucas y el libro de los Hechos.", fr:"Luc est le seul auteur de la Bible qui n'était pas juif — il était un médecin grec converti. Il a écrit deux livres du Nouveau Testament : l'Évangile de Luc et le livre des Actes.", it:"Luca è l'unico autore della Bibbia non ebreo: era un medico greco convertito. Ha scritto due libri del Nuovo Testamento: il Vangelo di Luca e gli Atti degli Apostoli.", ru:"Лука — единственный автор Библии не еврейского происхождения: он был греческим врачом, принявшим веру. Он написал два новозаветных текста: Евангелие от Луки и книгу Деяний." },
+    ref: "Colossenses 4:14"
+  },
+  {
+    icon: "📝",
+    cat: { pt:"Autores", en:"Authors", es:"Autores", fr:"Auteurs", it:"Autori", ru:"Авторы" },
+    title: { pt:"Paulo Escreveu 13 Cartas", en:"Paul Wrote 13 Letters", es:"Pablo Escribió 13 Cartas", fr:"Paul a Écrit 13 Lettres", it:"Paolo Scrisse 13 Lettere", ru:"Павел Написал 13 Посланий" },
+    body: { pt:"O apóstolo Paulo escreveu 13 dos 27 livros do Novo Testamento — quase metade! Incluem Romanos, Coríntios, Gálatas, Efésios, e outros, formando a base da teologia cristã protestante.", en:"The apostle Paul wrote 13 of the 27 books of the New Testament — nearly half! They include Romans, Corinthians, Galatians, Ephesians, and others, forming the foundation of Protestant Christian theology.", es:"El apóstol Pablo escribió 13 de los 27 libros del Nuevo Testamento — ¡casi la mitad! Incluyen Romanos, Corintios, Gálatas, Efesios y otros, formando la base de la teología cristiana protestante.", fr:"L'apôtre Paul a écrit 13 des 27 livres du Nouveau Testament — presque la moitié ! Ils comprennent les Romains, les Corinthiens, les Galates, les Éphésiens et d'autres, formant la base de la théologie chrétienne protestante.", it:"L'apostolo Paolo scrisse 13 dei 27 libri del Nuovo Testamento — quasi la metà! Comprendono Romani, Corinzi, Galati, Efesini e altri, formando la base della teologia cristiana protestante.", ru:"Апостол Павел написал 13 из 27 книг Нового Завета — почти половину! Среди них Послания к Римлянам, Коринфянам, Галатам, Ефесянам и другие, составляющие основу протестантского богословия." },
+    ref: "Romanos 1:1"
+  },
+  {
+    icon: "🔢",
+    cat: { pt:"Números", en:"Numbers", es:"Números", fr:"Nombres", it:"Numeri", ru:"Числа" },
+    title: { pt:"O Número 7 na Bíblia", en:"The Number 7 in the Bible", es:"El Número 7 en la Biblia", fr:"Le Chiffre 7 dans la Bible", it:"Il Numero 7 nella Bibbia", ru:"Число 7 в Библии" },
+    body: { pt:"O número 7 aparece mais de 700 vezes na Bíblia e é o símbolo de perfeição e completude divina. Deus criou o mundo em 7 dias, o candelabro tem 7 braços, e Apocalipse menciona 7 igrejas, 7 selos e 7 anjos.", en:"The number 7 appears more than 700 times in the Bible and is the symbol of divine perfection and completeness. God created the world in 7 days, the menorah has 7 branches, and Revelation mentions 7 churches, 7 seals, and 7 angels.", es:"El número 7 aparece más de 700 veces en la Biblia y es el símbolo de perfección y plenitud divina. Dios creó el mundo en 7 días, el candelabro tiene 7 brazos, y el Apocalipsis menciona 7 iglesias, 7 sellos y 7 ángeles.", fr:"Le chiffre 7 apparaît plus de 700 fois dans la Bible et symbolise la perfection et la plénitude divines. Dieu a créé le monde en 7 jours, le chandelier a 7 branches, et l'Apocalypse mentionne 7 églises, 7 sceaux et 7 anges.", it:"Il numero 7 compare più di 700 volte nella Bibbia ed è il simbolo della perfezione e completezza divina. Dio creò il mondo in 7 giorni, il candelabro ha 7 braccia e l'Apocalisse menziona 7 chiese, 7 sigilli e 7 angeli.", ru:"Число 7 встречается в Библии более 700 раз и символизирует Божественное совершенство и полноту. Бог создал мир за 7 дней, менора имеет 7 ветвей, а Откровение упоминает 7 церквей, 7 печатей и 7 ангелов." },
+    ref: "Gênesis 2:2"
+  },
+  {
+    icon: "🖨️",
+    cat: { pt:"História", en:"History", es:"Historia", fr:"Histoire", it:"Storia", ru:"История" },
+    title: { pt:"A Bíblia de Gutenberg", en:"The Gutenberg Bible", es:"La Biblia de Gutenberg", fr:"La Bible de Gutenberg", it:"La Bibbia di Gutenberg", ru:"Библия Гутенберга" },
+    body: { pt:"A Bíblia de Gutenberg, impressa por volta de 1455 em Mainz, Alemanha, foi o primeiro livro impresso com tipos móveis no Ocidente. Revolucionou a distribuição da Palavra de Deus e impulsionou a Reforma Protestante.", en:"The Gutenberg Bible, printed around 1455 in Mainz, Germany, was the first book printed with movable type in the West. It revolutionized the distribution of God's Word and fueled the Protestant Reformation.", es:"La Biblia de Gutenberg, impresa alrededor de 1455 en Maguncia, Alemania, fue el primer libro impreso con tipos móviles en Occidente. Revolucionó la distribución de la Palabra de Dios e impulsó la Reforma Protestante.", fr:"La Bible de Gutenberg, imprimée vers 1455 à Mayence, en Allemagne, fut le premier livre imprimé avec des caractères mobiles en Occident. Elle révolutionna la diffusion de la Parole de Dieu et alimenta la Réforme Protestante.", it:"La Bibbia di Gutenberg, stampata intorno al 1455 a Magonza, in Germania, fu il primo libro stampato con caratteri mobili in Occidente. Rivoluzionò la diffusione della Parola di Dio e alimentò la Riforma Protestante.", ru:"Библия Гутенберга, напечатанная около 1455 года в Майнце (Германия), стала первой книгой, напечатанной подвижным шрифтом на Западе. Она произвела революцию в распространении Слова Божьего и дала импульс Реформации." },
+    ref: "Isaías 40:8"
+  },
+  {
+    icon: "👑",
+    cat: { pt:"Pessoas", en:"People", es:"Personas", fr:"Personnes", it:"Persone", ru:"Люди" },
+    title: { pt:"Salomão: 700 Esposas", en:"Solomon: 700 Wives", es:"Salomón: 700 Esposas", fr:"Salomon : 700 Femmes", it:"Salomone: 700 Mogli", ru:"Соломон: 700 Жён" },
+    body: { pt:"O rei Salomão teve 700 esposas e 300 concubinas, conforme registrado em 1 Reis 11:3. Ironicamente, o livro de Provérbios, atribuído a Salomão, adverte repetidamente sobre os perigos da mulher impudica.", en:"King Solomon had 700 wives and 300 concubines, as recorded in 1 Kings 11:3. Ironically, the book of Proverbs, attributed to Solomon, repeatedly warns about the dangers of the immoral woman.", es:"El rey Salomón tuvo 700 esposas y 300 concubinas, según 1 Reyes 11:3. Irónicamente, el libro de Proverbios, atribuido a Salomón, advierte repetidamente sobre los peligros de la mujer impúdica.", fr:"Le roi Salomon avait 700 femmes et 300 concubines, comme l'indique 1 Rois 11:3. Ironiquement, le livre des Proverbes, attribué à Salomon, met en garde à plusieurs reprises contre les dangers de la femme immorale.", it:"Il re Salomone aveva 700 mogli e 300 concubine, come riportato in 1 Re 11:3. Ironicamente, il libro dei Proverbi, attribuito a Salomone, avverte ripetutamente sui pericoli della donna immorale.", ru:"У царя Соломона было 700 жён и 300 наложниц, как записано в 3-й Царств 11:3. Иронично, что книга Притчей, приписываемая Соломону, неоднократно предупреждает об опасностях распутной женщины." },
+    ref: "1 Reis 11:3"
+  },
+  {
+    icon: "⛵",
+    cat: { pt:"Lugares", en:"Places", es:"Lugares", fr:"Lieux", it:"Luoghi", ru:"Места" },
+    title: { pt:"A Arca de Noé", en:"Noah's Ark", es:"El Arca de Noé", fr:"L'Arche de Noé", it:"L'Arca di Noè", ru:"Ковчег Ноя" },
+    body: { pt:"A Arca de Noé media aproximadamente 137 metros de comprimento (300 côvados), 23 metros de largura e 13,7 metros de altura. Especialistas estimam que tinha capacidade para mais de 500 vagões ferroviários de carga.", en:"Noah's Ark measured approximately 137 meters long (300 cubits), 23 meters wide, and 13.7 meters high. Experts estimate it had capacity for more than 500 standard railroad freight cars.", es:"El Arca de Noé medía aproximadamente 137 metros de largo (300 codos), 23 metros de ancho y 13,7 metros de alto. Los expertos estiman que tenía capacidad para más de 500 vagones de ferrocarril de carga.", fr:"L'Arche de Noé mesurait environ 137 mètres de long (300 coudées), 23 mètres de large et 13,7 mètres de haut. Des experts estiment qu'elle avait une capacité de plus de 500 wagons de marchandises.", it:"L'Arca di Noè misurava circa 137 metri di lunghezza (300 cubiti), 23 metri di larghezza e 13,7 metri di altezza. Gli esperti stimano che avesse la capacità di oltre 500 vagoni ferroviari merci.", ru:"Ковчег Ноя был примерно 137 метров в длину (300 локтей), 23 метра в ширину и 13,7 метра в высоту. По оценкам специалистов, он вмещал более 500 стандартных железнодорожных товарных вагонов." },
+    ref: "Gênesis 6:15"
+  },
+  {
+    icon: "🔤",
+    cat: { pt:"Idiomas", en:"Languages", es:"Idiomas", fr:"Langues", it:"Lingue", ru:"Языки" },
+    title: { pt:"+700 Idiomas", en:"+700 Languages", es:"+700 Idiomas", fr:"+700 Langues", it:"+700 Lingue", ru:"+700 Языков" },
+    body: { pt:"A Bíblia foi traduzida para mais de 700 idiomas completos, tornando-se o livro mais traduzido da história humana. Porções e o Novo Testamento estão disponíveis em mais de 3.500 línguas.", en:"The Bible has been translated into more than 700 complete languages, making it the most translated book in human history. Portions and the New Testament are available in more than 3,500 languages.", es:"La Biblia ha sido traducida a más de 700 idiomas completos, convirtiéndola en el libro más traducido de la historia humana. Porciones y el Nuevo Testamento están disponibles en más de 3.500 lenguas.", fr:"La Bible a été traduite dans plus de 700 langues complètes, ce qui en fait le livre le plus traduit de l'histoire humaine. Des portions et le Nouveau Testament sont disponibles dans plus de 3 500 langues.", it:"La Bibbia è stata tradotta in oltre 700 lingue complete, rendendola il libro più tradotto della storia umana. Porzioni e il Nuovo Testamento sono disponibili in più di 3.500 lingue.", ru:"Библия переведена более чем на 700 языков полностью, что делает её самой переводимой книгой в истории человечества. Отдельные части и Новый Завет доступны более чем на 3500 языках." },
+    ref: "Mateus 24:14"
+  },
+  {
+    icon: "⚔️",
+    cat: { pt:"Pessoas", en:"People", es:"Personas", fr:"Personnes", it:"Persone", ru:"Люди" },
+    title: { pt:"Golias: ~2,70m de Altura", en:"Goliath: ~9 Feet Tall", es:"Goliat: ~2,70m de Alto", fr:"Goliath : ~2,70 m", it:"Golia: ~2,70 m di Altezza", ru:"Голиаф: ~2,70 м Роста" },
+    body: { pt:"Golias, o gigante filisteu, media 'seis côvados e um palmo' — cerca de 2,70 metros. Ele foi derrotado pelo jovem Davi com uma funda e uma pedra, numa das batalhas mais famosas da história bíblica.", en:"Goliath, the Philistine giant, measured 'six cubits and a span' — about 9 feet (2.7 meters). He was defeated by young David with a sling and a stone, in one of the most famous battles in biblical history.", es:"Goliat, el gigante filisteo, medía 'seis codos y un palmo' — unos 2,70 metros. Fue derrotado por el joven David con una honda y una piedra, en una de las batallas más famosas de la historia bíblica.", fr:"Goliath, le géant philistin, mesurait 'six coudées et une palme' — environ 2,70 mètres. Il fut vaincu par le jeune David avec une fronde et une pierre, dans l'une des batailles les plus célèbres de l'histoire biblique.", it:"Golia, il gigante filisteo, misurava 'sei cubiti e un palmo' — circa 2,70 metri. Fu sconfitto dal giovane Davide con una fionda e una pietra, in una delle battaglie più famose della storia biblica.", ru:"Голиаф, филистимский великан, имел рост «шесть локтей и пядь» — около 2,70 метра. Он был побеждён юным Давидом с пращой и камнем — в одном из самых знаменитых сражений библейской истории." },
+    ref: "1 Samuel 17:4"
+  },
+  {
+    icon: "👩‍⚖️",
+    cat: { pt:"Pessoas", en:"People", es:"Personas", fr:"Personnes", it:"Persone", ru:"Люди" },
+    title: { pt:"Débora: Única Juíza de Israel", en:"Deborah: Only Female Judge", es:"Débora: Única Jueza de Israel", fr:"Déborah : Seule Femme Juge", it:"Debora: Unica Giudice Donna", ru:"Девора: Единственная Женщина-Судья" },
+    body: { pt:"Débora foi a única mulher a exercer o papel de juíza de Israel, conforme registrado no livro de Juízes. Ela também era profetisa e liderou Israel à vitória contra Sísara, general do exército cananeu.", en:"Deborah was the only woman to serve as a judge of Israel, as recorded in the book of Judges. She was also a prophetess and led Israel to victory against Sisera, the general of the Canaanite army.", es:"Débora fue la única mujer en ejercer el papel de jueza de Israel, según el libro de Jueces. También era profetisa y condujo a Israel a la victoria contra Sísara, general del ejército cananeo.", fr:"Déborah fut la seule femme à exercer le rôle de juge d'Israël, tel que consigné dans le livre des Juges. Elle était aussi prophétesse et conduisit Israël à la victoire contre Sisera, général de l'armée cananéenne.", it:"Debora fu l'unica donna a ricoprire il ruolo di giudice di Israele, come riportato nel libro dei Giudici. Era anche profetessa e guidò Israele alla vittoria contro Sisara, generale dell'esercito cananeo.", ru:"Девора была единственной женщиной, занимавшей роль судьи Израиля, как записано в книге Судей. Она также была пророчицей и привела Израиль к победе над Сисарой, военачальником ханаанской армии." },
+    ref: "Juízes 4:4"
+  },
+  {
+    icon: "🔑",
+    cat: { pt:"Palavras", en:"Words", es:"Palabras", fr:"Mots", it:"Parole", ru:"Слова" },
+    title: { pt:"'Cristão' Aparece Apenas 3 Vezes", en:"'Christian' Appears Only 3 Times", es:"'Cristiano' Aparece Solo 3 Veces", fr:"'Chrétien' N'Apparaît que 3 Fois", it:"'Cristiano' Compare Solo 3 Volte", ru:"«Христианин» Встречается Лишь 3 Раза" },
+    body: { pt:"A palavra 'cristão' aparece somente 3 vezes em toda a Bíblia: em Atos 11:26, Atos 26:28 e 1 Pedro 4:16. Os seguidores de Jesus eram primeiramente chamados de 'discípulos' e 'os do Caminho'.", en:"The word 'Christian' appears only 3 times in the entire Bible: in Acts 11:26, Acts 26:28, and 1 Peter 4:16. Followers of Jesus were first called 'disciples' and 'those of the Way'.", es:"La palabra 'cristiano' aparece solo 3 veces en toda la Biblia: en Hechos 11:26, Hechos 26:28 y 1 Pedro 4:16. Los seguidores de Jesús eran primero llamados 'discípulos' y 'los del Camino'.", fr:"Le mot 'chrétien' n'apparaît que 3 fois dans toute la Bible : en Actes 11:26, Actes 26:28 et 1 Pierre 4:16. Les disciples de Jésus étaient d'abord appelés 'disciples' et 'ceux de la Voie'.", it:"La parola 'cristiano' compare solo 3 volte in tutta la Bibbia: in Atti 11:26, Atti 26:28 e 1 Pietro 4:16. I seguaci di Gesù erano prima chiamati 'discepoli' e 'quelli della Via'.", ru:"Слово «христианин» встречается в Библии лишь 3 раза: в Деяниях 11:26, Деяниях 26:28 и 1 Петра 4:16. Последователи Иисуса сначала назывались «учениками» и «людьми Пути»." },
+    ref: "Atos 11:26"
+  },
+  {
+    icon: "📚",
+    cat: { pt:"Estrutura", en:"Structure", es:"Estructura", fr:"Structure", it:"Struttura", ru:"Структура" },
+    title: { pt:"O Capítulo Central: Salmos 117", en:"The Central Chapter: Psalm 117", es:"El Capítulo Central: Salmo 117", fr:"Le Chapitre Central : Psaume 117", it:"Il Capitolo Centrale: Salmo 117", ru:"Центральная Глава: Псалом 117" },
+    body: { pt:"O Salmos 117 é o capítulo mais curto e o capítulo central de toda a Bíblia. Tem apenas 2 versículos. O capítulo mais longo é Salmos 119, com 176 versículos — uma obra-prima acróstica sobre a Lei de Deus.", en:"Psalm 117 is the shortest chapter and the central chapter of the entire Bible. It has only 2 verses. The longest chapter is Psalm 119, with 176 verses — a masterpiece acrostic about God's Law.", es:"El Salmo 117 es el capítulo más corto y el capítulo central de toda la Biblia. Tiene solo 2 versículos. El capítulo más largo es el Salmo 119, con 176 versículos — una obra maestra acróstica sobre la Ley de Dios.", fr:"Le Psaume 117 est le chapitre le plus court et le chapitre central de toute la Bible. Il n'a que 2 versets. Le chapitre le plus long est le Psaume 119, avec 176 versets — un chef-d'œuvre acrostiche sur la Loi de Dieu.", it:"Il Salmo 117 è il capitolo più breve e il capitolo centrale di tutta la Bibbia. Ha solo 2 versetti. Il capitolo più lungo è il Salmo 119, con 176 versetti — un capolavoro acrostico sulla Legge di Dio.", ru:"Псалом 117 — самая короткая и центральная глава всей Библии. Она содержит всего 2 стиха. Самая длинная глава — Псалом 119 с 176 стихами — акростический шедевр о Законе Божьем." },
+    ref: "Salmos 117"
+  },
+  {
+    icon: "🦁",
+    cat: { pt:"Pessoas", en:"People", es:"Personas", fr:"Personnes", it:"Persone", ru:"Люди" },
+    title: { pt:"Daniel na Cova dos Leões", en:"Daniel in the Lions' Den", es:"Daniel en el Foso de los Leones", fr:"Daniel dans la Fosse aux Lions", it:"Daniele nella Fossa dei Leoni", ru:"Даниил во Рву со Львами" },
+    body: { pt:"Quando Daniel foi jogado na cova dos leões, ele tinha aproximadamente 80 anos de idade! Sua fé inabalável em Deus fez com que os leões não o tocassem, e ele saiu ileso — uma das histórias mais amadas da Bíblia.", en:"When Daniel was thrown into the lions' den, he was approximately 80 years old! His unwavering faith in God caused the lions not to touch him, and he came out unharmed — one of the most beloved stories in the Bible.", es:"Cuando Daniel fue arrojado al foso de los leones, ¡tenía aproximadamente 80 años de edad! Su fe inquebrantable en Dios hizo que los leones no lo tocaran, y salió ileso — una de las historias más queridas de la Biblia.", fr:"Quand Daniel fut jeté dans la fosse aux lions, il avait environ 80 ans ! Sa foi inébranlable en Dieu fit que les lions ne le touchèrent pas, et il en sortit indemne — l'une des histoires les plus aimées de la Bible.", it:"Quando Daniele fu gettato nella fossa dei leoni, aveva circa 80 anni! La sua fede incrollabile in Dio fece sì che i leoni non lo toccassero, e uscì illeso — una delle storie più amate della Bibbia.", ru:"Когда Даниила бросили во ров со львами, ему было около 80 лет! Его непоколебимая вера в Бога сделала так, что львы не тронули его, и он вышел невредимым — одна из самых любимых историй Библии." },
+    ref: "Daniel 6:22"
+  },
+  {
+    icon: "🕊️",
+    cat: { pt:"Jesus", en:"Jesus", es:"Jesús", fr:"Jésus", it:"Gesù", ru:"Иисус" },
+    title: { pt:"Jesus Mencionado +900 Vezes", en:"Jesus Mentioned +900 Times", es:"Jesús Mencionado +900 Veces", fr:"Jésus Mentionné +900 Fois", it:"Gesù Menzionato +900 Volte", ru:"Иисус Упоминается +900 Раз" },
+    body: { pt:"O nome de Jesus é mencionado mais de 900 vezes no Novo Testamento. Além do nome 'Jesus', Ele é chamado por mais de 200 títulos e nomes diferentes ao longo de toda a Bíblia, incluindo Emanuel, Alfa e Ômega, e Cordeiro de Deus.", en:"The name Jesus is mentioned more than 900 times in the New Testament. Besides the name 'Jesus', He is called by more than 200 different titles and names throughout the Bible, including Emmanuel, Alpha and Omega, and Lamb of God.", es:"El nombre de Jesús es mencionado más de 900 veces en el Nuevo Testamento. Además del nombre 'Jesús', Él es llamado por más de 200 títulos y nombres diferentes a lo largo de toda la Biblia, incluyendo Emanuel, Alfa y Omega, y Cordero de Dios.", fr:"Le nom de Jésus est mentionné plus de 900 fois dans le Nouveau Testament. En plus du nom 'Jésus', Il est désigné par plus de 200 titres et noms différents dans toute la Bible, notamment Emmanuel, Alpha et Oméga, et Agneau de Dieu.", it:"Il nome di Gesù è menzionato più di 900 volte nel Nuovo Testamento. Oltre al nome 'Gesù', Egli è chiamato con più di 200 titoli e nomi diversi in tutta la Bibbia, tra cui Emmanuele, Alfa e Omega, e Agnello di Dio.", ru:"Имя Иисус упоминается в Новом Завете более 900 раз. Помимо имени «Иисус», Он назван более чем 200 различными титулами и именами по всей Библии, включая Эммануил, Альфа и Омега, Агнец Божий." },
+    ref: "Mateus 1:21"
+  },
+  {
+    icon: "🏔️",
+    cat: { pt:"Lugares", en:"Places", es:"Lugares", fr:"Lieux", it:"Luoghi", ru:"Места" },
+    title: { pt:"Israel Mencionado +2.500 Vezes", en:"Israel Mentioned +2,500 Times", es:"Israel Mencionado +2.500 Veces", fr:"Israël Mentionné +2 500 Fois", it:"Israele Menzionato +2.500 Volte", ru:"Израиль Упоминается +2500 Раз" },
+    body: { pt:"O nome 'Israel' aparece mais de 2.500 vezes na Bíblia, tornando-se o topônimo mais frequente em toda a Escritura. O próprio nome foi dado por Deus a Jacó após ele lutar com o anjo na noite em Peniel.", en:"The name 'Israel' appears more than 2,500 times in the Bible, making it the most frequent place name in all of Scripture. The name itself was given by God to Jacob after he wrestled with the angel on the night at Peniel.", es:"El nombre 'Israel' aparece más de 2.500 veces en la Biblia, convirtiéndose en el topónimo más frecuente en toda la Escritura. El propio nombre fue dado por Dios a Jacob después de que luchó con el ángel en la noche en Peniel.", fr:"Le nom 'Israël' apparaît plus de 2 500 fois dans la Bible, en faisant le toponyme le plus fréquent de toute l'Écriture. Ce nom fut donné par Dieu à Jacob après qu'il lutta avec l'ange la nuit à Peniel.", it:"Il nome 'Israele' compare più di 2.500 volte nella Bibbia, rendendolo il toponimo più frequente in tutta la Scrittura. Il nome stesso fu dato da Dio a Giacobbe dopo che aveva lottato con l'angelo la notte a Peniel.", ru:"Имя «Израиль» встречается в Библии более 2500 раз, что делает его самым частым топонимом во всём Писании. Само имя было дано Богом Иакову после того, как тот боролся с ангелом ночью в Пенуэле." },
+    ref: "Gênesis 32:28"
+  },
+  {
+    icon: "📖",
+    cat: { pt:"Autores", en:"Authors", es:"Autores", fr:"Auteurs", it:"Autori", ru:"Авторы" },
+    title: { pt:"Moisés e o Pentateuco", en:"Moses and the Pentateuch", es:"Moisés y el Pentateuco", fr:"Moïse et le Pentateuque", it:"Mosè e il Pentateuco", ru:"Моисей и Пятикнижие" },
+    body: { pt:"Moisés é o autor dos primeiros 5 livros da Bíblia — o Pentateuco: Gênesis, Êxodo, Levítico, Números e Deuteronômio. Esses livros são também chamados de Torah em hebraico e formam a base da Lei de Deus.", en:"Moses is the author of the first 5 books of the Bible — the Pentateuch: Genesis, Exodus, Leviticus, Numbers, and Deuteronomy. These books are also called Torah in Hebrew and form the foundation of God's Law.", es:"Moisés es el autor de los primeros 5 libros de la Biblia — el Pentateuco: Génesis, Éxodo, Levítico, Números y Deuteronomio. Estos libros también se llaman Torah en hebreo y forman la base de la Ley de Dios.", fr:"Moïse est l'auteur des 5 premiers livres de la Bible — le Pentateuque : la Genèse, l'Exode, le Lévitique, les Nombres et le Deutéronome. Ces livres sont aussi appelés Torah en hébreu et constituent le fondement de la Loi de Dieu.", it:"Mosè è l'autore dei primi 5 libri della Bibbia — il Pentateuco: Genesi, Esodo, Levitico, Numeri e Deuteronomio. Questi libri sono anche chiamati Torah in ebraico e costituiscono il fondamento della Legge di Dio.", ru:"Моисей является автором первых 5 книг Библии — Пятикнижия: Бытие, Исход, Левит, Числа и Второзаконие. Эти книги также называются Торой на иврите и составляют основу Закона Божьего." },
+    ref: "Deuteronômio 31:9"
+  },
+  {
+    icon: "🌙",
+    cat: { pt:"Livros", en:"Books", es:"Libros", fr:"Livres", it:"Libri", ru:"Книги" },
+    title: { pt:"Ester e Cantares Sem 'Deus'", en:"Esther & Song of Songs Without 'God'", es:"Ester y Cantares Sin 'Dios'", fr:"Esther et le Cantique Sans 'Dieu'", it:"Ester e Cantico Senza 'Dio'", ru:"Есфирь и Песнь Песней Без «Бога»" },
+    body: { pt:"Os livros de Ester e Cantares de Salomão são únicos na Bíblia por não mencionarem diretamente o nome de Deus. Ainda assim, ambos revelam a providência divina e o amor redentor de Deus pelo seu povo.", en:"The books of Esther and Song of Solomon are unique in the Bible for not directly mentioning the name of God. Yet, both reveal God's divine providence and redemptive love for His people.", es:"Los libros de Ester y el Cantar de los Cantares son únicos en la Biblia por no mencionar directamente el nombre de Dios. Sin embargo, ambos revelan la providencia divina y el amor redentor de Dios por su pueblo.", fr:"Les livres d'Esther et du Cantique des Cantiques sont uniques dans la Bible en ne mentionnant pas directement le nom de Dieu. Pourtant, tous deux révèlent la providence divine et l'amour rédempteur de Dieu pour son peuple.", it:"I libri di Ester e del Cantico dei Cantici sono unici nella Bibbia perché non menzionano direttamente il nome di Dio. Eppure entrambi rivelano la provvidenza divina e l'amore redentore di Dio per il suo popolo.", ru:"Книги Есфирь и Песнь Песней уникальны в Библии тем, что в них не упоминается напрямую имя Бога. Тем не менее обе книги открывают Божественное провидение и искупительную любовь Бога к Своему народу." },
+    ref: "Ester 4:14"
+  },
+  {
+    icon: "📿",
+    cat: { pt:"Palavras", en:"Words", es:"Palabras", fr:"Mots", it:"Parole", ru:"Слова" },
+    title: { pt:"O Nome Mais Longo da Bíblia", en:"The Longest Name in the Bible", es:"El Nombre Más Largo de la Biblia", fr:"Le Nom le Plus Long de la Bible", it:"Il Nome Più Lungo della Bibbia", ru:"Самое Длинное Имя в Библии" },
+    body: { pt:"O nome mais longo da Bíblia é 'Maer-Shalal-Hash-Baz', dado pelo profeta Isaías a seu filho por ordem de Deus. Em hebraico significa 'Depressa ao espólio, apresse-se à presa' — uma profecia sobre a invasão assíria.", en:"The longest name in the Bible is 'Maher-Shalal-Hash-Baz', given by the prophet Isaiah to his son by God's command. In Hebrew it means 'Swift to the plunder, speedy to the prey' — a prophecy about the Assyrian invasion.", es:"El nombre más largo de la Biblia es 'Maher-Shalal-Hash-Baz', dado por el profeta Isaías a su hijo por orden de Dios. En hebreo significa 'Rápido al botín, veloz a la presa' — una profecía sobre la invasión asiria.", fr:"Le nom le plus long de la Bible est 'Maher-Shalal-Hash-Baz', donné par le prophète Ésaïe à son fils sur ordre de Dieu. En hébreu, cela signifie 'Vite au butin, promptement à la proie' — une prophétie sur l'invasion assyrienne.", it:"Il nome più lungo della Bibbia è 'Maher-Shalal-Hash-Baz', dato dal profeta Isaia al figlio per ordine di Dio. In ebraico significa 'Presto al bottino, presto alla preda' — una profezia sull'invasione assira.", ru:"Самое длинное имя в Библии — «Магер-Шалал-Хаш-Баз», данное пророком Исаией своему сыну по повелению Бога. На иврите это означает «Спеши к добыче, торопись к разграблению» — пророчество об ассирийском нашествии." },
+    ref: "Isaías 8:1"
+  },
+  {
+    icon: "🌿",
+    cat: { pt:"Natureza", en:"Nature", es:"Naturaleza", fr:"Nature", it:"Natura", ru:"Природа" },
+    title: { pt:"+100 Espécies de Plantas", en:"+100 Plant Species", es:"+100 Espécies de Plantas", fr:"+100 Espèces de Plantes", it:"+100 Specie di Piante", ru:"+100 Видов Растений" },
+    body: { pt:"A Bíblia menciona mais de 100 espécies diferentes de plantas. Entre elas estão o cedro, a figueira, a videira, o carvalho, o linho, o mirto, o trigo, a cevada e o hissopo, cada uma com significado simbólico e teológico.", en:"The Bible mentions more than 100 different species of plants. Among them are cedar, fig tree, vine, oak, flax, myrtle, wheat, barley, and hyssop, each with symbolic and theological significance.", es:"La Biblia menciona más de 100 especies diferentes de plantas. Entre ellas están el cedro, la higuera, la vid, el roble, el lino, el mirto, el trigo, la cebada y el hisopo, cada uno con significado simbólico y teológico.", fr:"La Bible mentionne plus de 100 espèces différentes de plantes. Parmi elles figurent le cèdre, le figuier, la vigne, le chêne, le lin, le myrte, le blé, l'orge et l'hysope, chacun ayant une signification symbolique et théologique.", it:"La Bibbia menziona più di 100 diverse specie di piante. Tra esse ci sono cedro, fico, vite, quercia, lino, mirto, grano, orzo e issopo, ciascuno con significato simbolico e teologico.", ru:"В Библии упоминается более 100 различных видов растений. Среди них кедр, смоковница, виноградная лоза, дуб, лён, мирт, пшеница, ячмень и иссоп — каждое со своим символическим и богословским значением." },
+    ref: "Salmos 104:14"
+  },
+  {
+    icon: "👼",
+    cat: { pt:"Anjos", en:"Angels", es:"Ángeles", fr:"Anges", it:"Angeli", ru:"Ангелы" },
+    title: { pt:"Anjos Mencionados +300 Vezes", en:"Angels Mentioned +300 Times", es:"Ángeles Mencionados +300 Veces", fr:"Anges Mentionnés +300 Fois", it:"Angeli Menzionati +300 Volte", ru:"Ангелы Упоминаются +300 Раз" },
+    body: { pt:"A palavra 'anjo' aparece mais de 300 vezes na Bíblia. Os anjos são mensageiros de Deus, guerreiros celestiais e protetores dos crentes. Apenas três anjos são nomeados: Miguel, Gabriel e, em Apocalipse, uma referência especial.", en:"The word 'angel' appears more than 300 times in the Bible. Angels are God's messengers, heavenly warriors, and protectors of believers. Only three angels are named: Michael, Gabriel, and a special reference in Revelation.", es:"La palabra 'ángel' aparece más de 300 veces en la Biblia. Los ángeles son mensajeros de Dios, guerreros celestiales y protectores de los creyentes. Solo tres ángeles son nombrados: Miguel, Gabriel y una referencia especial en Apocalipsis.", fr:"Le mot 'ange' apparaît plus de 300 fois dans la Bible. Les anges sont les messagers de Dieu, des guerriers célestes et des protecteurs des croyants. Seuls trois anges sont nommés : Michel, Gabriel et une référence spéciale dans l'Apocalypse.", it:"La parola 'angelo' compare più di 300 volte nella Bibbia. Gli angeli sono messaggeri di Dio, guerrieri celesti e protettori dei credenti. Solo tre angeli sono nominati: Michele, Gabriele e un riferimento speciale nell'Apocalisse.", ru:"Слово «ангел» встречается в Библии более 300 раз. Ангелы — вестники Бога, небесные воины и защитники верующих. По имени названы только три ангела: Михаил, Гавриил и особое упоминание в Откровении." },
+    ref: "Hebreus 1:14"
+  },
+  {
+    icon: "🏛️",
+    cat: { pt:"Estrutura", en:"Structure", es:"Estructura", fr:"Structure", it:"Struttura", ru:"Структура" },
+    title: { pt:"21 Epístolas no Novo Testamento", en:"21 Epistles in the New Testament", es:"21 Epístolas en el Nuevo Testamento", fr:"21 Épîtres dans le Nouveau Testament", it:"21 Epistole nel Nuovo Testamento", ru:"21 Послание в Новом Завете" },
+    body: { pt:"O Novo Testamento contém 21 epístolas (cartas): 13 de Paulo, 2 de Pedro, 3 de João, 1 de Tiago, 1 de Judas e a carta aos Hebreus (autor debatido). São a principal fonte da doutrina cristã protestante.", en:"The New Testament contains 21 epistles (letters): 13 from Paul, 2 from Peter, 3 from John, 1 from James, 1 from Jude, and the letter to the Hebrews (disputed authorship). They are the main source of Protestant Christian doctrine.", es:"El Nuevo Testamento contiene 21 epístolas (cartas): 13 de Pablo, 2 de Pedro, 3 de Juan, 1 de Santiago, 1 de Judas y la carta a los Hebreos (autoría debatida). Son la principal fuente de la doctrina cristiana protestante.", fr:"Le Nouveau Testament contient 21 épîtres (lettres) : 13 de Paul, 2 de Pierre, 3 de Jean, 1 de Jacques, 1 de Jude et la lettre aux Hébreux (auteur débattu). Elles sont la principale source de la doctrine chrétienne protestante.", it:"Il Nuovo Testamento contiene 21 epistole (lettere): 13 di Paolo, 2 di Pietro, 3 di Giovanni, 1 di Giacomo, 1 di Giuda e la lettera agli Ebrei (autore discusso). Sono la principale fonte della dottrina cristiana protestante.", ru:"Новый Завет содержит 21 послание: 13 от Павла, 2 от Петра, 3 от Иоанна, 1 от Иакова, 1 от Иуды и Послание к Евреям (автор дискутируется). Они являются главным источником протестантского вероучения." },
+    ref: "2 Timóteo 3:16-17"
+  },
+  {
+    icon: "🌄",
+    cat: { pt:"Jesus", en:"Jesus", es:"Jesús", fr:"Jésus", it:"Gesù", ru:"Иисус" },
+    title: { pt:"Sermão do Monte", en:"Sermon on the Mount", es:"Sermón del Monte", fr:"Sermon sur la Montagne", it:"Sermone della Montagna", ru:"Нагорная Проповедь" },
+    body: { pt:"O Sermão do Monte, registrado em Mateus capítulos 5 a 7, é considerado o maior discurso de Jesus. Contém as Bem-Aventuranças, o Pai-Nosso, a regra de ouro e ensinamentos sobre justiça, oração e o Reino dos Céus.", en:"The Sermon on the Mount, recorded in Matthew chapters 5 to 7, is considered Jesus's greatest discourse. It contains the Beatitudes, the Lord's Prayer, the Golden Rule, and teachings on righteousness, prayer, and the Kingdom of Heaven.", es:"El Sermón del Monte, registrado en Mateo capítulos 5 al 7, es considerado el mayor discurso de Jesús. Contiene las Bienaventuranzas, el Padre Nuestro, la regla de oro y enseñanzas sobre la justicia, la oración y el Reino de los Cielos.", fr:"Le Sermon sur la Montagne, enregistré dans Matthieu chapitres 5 à 7, est considéré comme le plus grand discours de Jésus. Il contient les Béatitudes, le Notre Père, la règle d'or et des enseignements sur la justice, la prière et le Royaume des Cieux.", it:"Il Discorso della Montagna, registrato in Matteo capitoli 5-7, è considerato il più grande discorso di Gesù. Contiene le Beatitudini, il Padre Nostro, la regola d'oro e insegnamenti sulla giustizia, la preghiera e il Regno dei Cieli.", ru:"Нагорная проповедь, записанная в Евангелии от Матфея в главах 5–7, считается величайшей речью Иисуса. Она содержит Заповеди Блаженства, Молитву Господню, Золотое правило и учения о праведности, молитве и Царстве Небесном." },
+    ref: "Mateus 5:1-3"
+  },
+  {
+    icon: "📜",
+    cat: { pt:"História", en:"History", es:"Historia", fr:"Histoire", it:"Storia", ru:"История" },
+    title: { pt:"Manuscritos do Mar Morto", en:"Dead Sea Scrolls", es:"Manuscritos del Mar Muerto", fr:"Manuscrits de la Mer Morte", it:"Rotoli del Mar Morto", ru:"Свитки Мёртвого Моря" },
+    body: { pt:"Os Manuscritos do Mar Morto, descobertos em 1947 nas cavernas de Qumrã, incluem cópias do livro de Isaías datadas de 200 a.C., confirmando a precisão notável dos copistas bíblicos ao longo de mais de 1.000 anos.", en:"The Dead Sea Scrolls, discovered in 1947 in the Qumran caves, include copies of the book of Isaiah dating back to 200 BC, confirming the remarkable accuracy of biblical scribes over more than 1,000 years.", es:"Los Manuscritos del Mar Muerto, descubiertos en 1947 en las cuevas de Qumrán, incluyen copias del libro de Isaías fechadas en el 200 a.C., confirmando la notable precisión de los copistas bíblicos a lo largo de más de 1.000 años.", fr:"Les Manuscrits de la Mer Morte, découverts en 1947 dans les grottes de Qumrân, comprennent des copies du livre d'Ésaïe datant de 200 av. J.-C., confirmant la précision remarquable des scribes bibliques sur plus de 1 000 ans.", it:"I Rotoli del Mar Morto, scoperti nel 1947 nelle grotte di Qumran, includono copie del libro di Isaia risalenti al 200 a.C., confermando la straordinaria accuratezza degli scribi biblici nel corso di oltre 1.000 anni.", ru:"Свитки Мёртвого Моря, обнаруженные в 1947 году в кумранских пещерах, включают копии книги Исаии, датируемые 200 г. до н.э. Это подтверждает замечательную точность библейских переписчиков на протяжении более 1000 лет." },
+    ref: "Isaías 40:8"
+  },
+  {
+    icon: "❤️",
+    cat: { pt:"Palavras", en:"Words", es:"Palabras", fr:"Mots", it:"Parole", ru:"Слова" },
+    title: { pt:"'Amor' Aparece 310 Vezes", en:"'Love' Appears 310 Times", es:"'Amor' Aparece 310 Veces", fr:"'Amour' Apparaît 310 Fois", it:"'Amore' Compare 310 Volte", ru:"«Любовь» Встречается 310 Раз" },
+    body: { pt:"A palavra 'amor' aparece 310 vezes na versão King James da Bíblia. O apóstolo João é conhecido como 'o apóstolo do amor' e escreveu que 'Deus é amor' — a definição mais profunda de Deus na Escritura.", en:"The word 'love' appears 310 times in the King James Version of the Bible. The apostle John is known as 'the apostle of love' and wrote that 'God is love' — the most profound definition of God in Scripture.", es:"La palabra 'amor' aparece 310 veces en la versión King James de la Biblia. El apóstol Juan es conocido como 'el apóstol del amor' y escribió que 'Dios es amor' — la definición más profunda de Dios en la Escritura.", fr:"Le mot 'amour' apparaît 310 fois dans la version King James de la Bible. L'apôtre Jean est connu comme 'l'apôtre de l'amour' et a écrit que 'Dieu est amour' — la définition la plus profonde de Dieu dans l'Écriture.", it:"La parola 'amore' compare 310 volte nella versione King James della Bibbia. L'apostolo Giovanni è noto come 'l'apostolo dell'amore' e scrisse che 'Dio è amore' — la definizione più profonda di Dio nella Scrittura.", ru:"Слово «любовь» встречается в версии King James 310 раз. Апостол Иоанн известен как «апостол любви» и написал, что «Бог есть любовь» — самое глубокое определение Бога в Писании." },
+    ref: "1 João 4:8"
+  },
+  {
+    icon: "🔔",
+    cat: { pt:"Apocalipse", en:"Revelation", es:"Apocalipsis", fr:"Apocalypse", it:"Apocalisse", ru:"Откровение" },
+    title: { pt:"O Último Livro da Bíblia", en:"The Last Book of the Bible", es:"El Último Libro de la Biblia", fr:"Le Dernier Livre de la Bible", it:"L'Ultimo Libro della Bibbia", ru:"Последняя Книга Библии" },
+    body: { pt:"O livro de Apocalipse foi o último do Novo Testamento a ser escrito, por volta de 95 d.C. no reinado do imperador Domiciano. João o escreveu quando estava exilado na ilha de Patmos, na Grécia.", en:"The book of Revelation was the last of the New Testament to be written, around 95 AD during the reign of Emperor Domitian. John wrote it when he was exiled on the island of Patmos in Greece.", es:"El libro de Apocalipsis fue el último del Nuevo Testamento en ser escrito, alrededor del año 95 d.C. durante el reinado del emperador Domiciano. Juan lo escribió cuando estaba exiliado en la isla de Patmos, en Grecia.", fr:"Le livre de l'Apocalypse fut le dernier du Nouveau Testament à être écrit, vers 95 apr. J.-C. sous le règne de l'empereur Domitien. Jean l'écrivit lors de son exil sur l'île de Patmos, en Grèce.", it:"Il libro dell'Apocalisse fu l'ultimo del Nuovo Testament ad essere scritto, intorno al 95 d.C. durante il regno dell'imperatore Domiziano. Giovanni lo scrisse quando era esiliato sull'isola di Patmos, in Grecia.", ru:"Книга Откровения — последняя написанная книга Нового Завета, около 95 г. н.э., в правление императора Домициана. Иоанн написал её, находясь в ссылке на острове Патмос в Греции." },
+    ref: "Apocalipse 1:9"
+  },
+  {
+    icon: "🌍",
+    cat: { pt:"História", en:"History", es:"Historia", fr:"Histoire", it:"Storia", ru:"История" },
+    title: { pt:"Jó: Um dos Livros Mais Antigos", en:"Job: One of the Oldest Books", es:"Job: Uno de los Libros Más Antiguos", fr:"Job : L'un des Livres les Plus Anciens", it:"Giobbe: Uno dei Libri Più Antichi", ru:"Иов: Одна из Древнейших Книг" },
+    body: { pt:"O livro de Jó é considerado um dos mais antigos da Bíblia, possivelmente anterior a Moisés. Não menciona o sacerdócio levítico, o êxodo ou a lei mosaica. Jó viveu provavelmente na região de Uz, possivelmente a Arábia ou Edom.", en:"The book of Job is considered one of the oldest in the Bible, possibly predating Moses. It does not mention the Levitical priesthood, the Exodus, or Mosaic law. Job probably lived in the land of Uz, possibly Arabia or Edom.", es:"El libro de Job es considerado uno de los más antiguos de la Biblia, posiblemente anterior a Moisés. No menciona el sacerdocio levítico, el éxodo ni la ley mosaica. Job probablemente vivió en la tierra de Uz, posiblemente Arabia o Edom.", fr:"Le livre de Job est considéré comme l'un des plus anciens de la Bible, antérieur peut-être à Moïse. Il ne mentionne ni la prêtrise lévitique, ni l'Exode, ni la loi mosaïque. Job vivait probablement au pays d'Uz, peut-être en Arabie ou en Édom.", it:"Il libro di Giobbe è considerato uno dei più antichi della Bibbia, forse precedente a Mosè. Non menziona il sacerdozio levítico, l'Esodo o la legge mosaica. Giobbe probabilmente visse nella terra di Uz, forse in Arabia o Edom.", ru:"Книга Иова считается одной из древнейших в Библии, возможно, написанной раньше Моисея. В ней не упоминается левитское священство, Исход или Моисеев закон. Иов, вероятно, жил в земле Уц, возможно, в Аравии или Едоме." },
+    ref: "Jó 1:1"
+  },
+  {
+    icon: "🙏",
+    cat: { pt:"Palavras", en:"Words", es:"Palabras", fr:"Mots", it:"Parole", ru:"Слова" },
+    title: { pt:"+3.000 Promessas na Bíblia", en:"+3,000 Promises in the Bible", es:"+3.000 Promesas en la Biblia", fr:"+3 000 Promesses dans la Bible", it:"+3.000 Promesse nella Bibbia", ru:"+3000 Обещаний в Библии" },
+    body: { pt:"Estudiosos identificaram mais de 3.000 promessas diferentes de Deus em toda a Bíblia. Incluem promessas de salvação, proteção, provisão, paz, sabedoria e vida eterna — todas cumpridas ou ainda a serem cumpridas em Cristo.", en:"Scholars have identified more than 3,000 different promises of God throughout the Bible. They include promises of salvation, protection, provision, peace, wisdom, and eternal life — all fulfilled or yet to be fulfilled in Christ.", es:"Los eruditos han identificado más de 3.000 promesas diferentes de Dios en toda la Biblia. Incluyen promesas de salvación, protección, provisión, paz, sabiduría y vida eterna — todas cumplidas o por cumplirse en Cristo.", fr:"Des érudits ont identifié plus de 3 000 promesses différentes de Dieu dans toute la Bible. Elles comprennent des promesses de salut, de protection, de provision, de paix, de sagesse et de vie éternelle — toutes accomplies ou devant encore l'être en Christ.", it:"Gli studiosi hanno identificato più di 3.000 diverse promesse di Dio in tutta la Bibbia. Includono promesse di salvezza, protezione, provvidenza, pace, saggezza e vita eterna — tutte adempiute o ancora da adempiersi in Cristo.", ru:"Исследователи насчитали в Библии более 3000 различных обещаний Бога. Среди них — обещания спасения, защиты, снабжения, мира, мудрости и вечной жизни — все исполненные или ещё ожидающие исполнения во Христе." },
+    ref: "2 Coríntios 1:20"
+  },
+  {
+    icon: "🎶",
+    cat: { pt:"Livros", en:"Books", es:"Libros", fr:"Livres", it:"Libri", ru:"Книги" },
+    title: { pt:"A Bíblia e a Música", en:"The Bible and Music", es:"La Biblia y la Música", fr:"La Bible et la Musique", it:"La Bibbia e la Musica", ru:"Библия и Музыка" },
+    body: { pt:"A Bíblia menciona mais de 30 instrumentos musicais diferentes. O livro de Salmos era o hinário oficial de Israel. David tocava harpa e compôs muitos salmos. Colosenses 3:16 incentiva cantos de hinos e cânticos espirituais.", en:"The Bible mentions more than 30 different musical instruments. The book of Psalms was Israel's official hymnal. David played the harp and composed many psalms. Colossians 3:16 encourages hymns and spiritual songs.", es:"La Biblia menciona más de 30 instrumentos musicales diferentes. El libro de los Salmos era el himno oficial de Israel. David tocaba el arpa y compuso muchos salmos. Colosenses 3:16 alienta los himnos y cánticos espirituales.", fr:"La Bible mentionne plus de 30 instruments de musique différents. Le livre des Psaumes était le recueil de cantiques officiel d'Israël. David jouait de la harpe et composa de nombreux psaumes. Colossiens 3:16 encourage les hymnes et les chants spirituels.", it:"La Bibbia menziona più di 30 diversi strumenti musicali. Il libro dei Salmi era l'inno ufficiale di Israele. Davide suonava l'arpa e compose molti salmi. Colossesi 3:16 incoraggia inni e cantici spirituali.", ru:"В Библии упоминается более 30 различных музыкальных инструментов. Книга Псалмов была официальным сборником гимнов Израиля. Давид играл на арфе и сочинял псалмы. Послание к Колоссянам 3:16 призывает к пению гимнов и духовных песнопений." },
+    ref: "Efésios 5:19"
+  },
+  {
+    icon: "🌐",
+    cat: { pt:"Idiomas", en:"Languages", es:"Idiomas", fr:"Langues", it:"Lingue", ru:"Языки" },
+    title: { pt:"Três Idiomas Originais", en:"Three Original Languages", es:"Tres Idiomas Originales", fr:"Trois Langues Originales", it:"Tre Lingue Originali", ru:"Три Оригинальных Языка" },
+    body: { pt:"A Bíblia foi originalmente escrita em três idiomas: hebraico (maior parte do AT), aramaico (partes de Daniel, Esdras e uma palavra em Gênesis) e grego koinê (todo o Novo Testamento).", en:"The Bible was originally written in three languages: Hebrew (most of the OT), Aramaic (parts of Daniel, Ezra, and one word in Genesis), and Koine Greek (the entire New Testament).", es:"La Biblia fue escrita originalmente en tres idiomas: hebreo (mayor parte del AT), arameo (partes de Daniel, Esdras y una palabra en Génesis) y griego koiné (todo el Nuevo Testamento).", fr:"La Bible fut écrite à l'origine en trois langues : l'hébreu (la majeure partie de l'AT), l'araméen (des parties de Daniel, d'Esdras et un mot dans la Genèse) et le grec koiné (tout le Nouveau Testament).", it:"La Bibbia fu scritta originariamente in tre lingue: ebraico (la maggior parte dell'AT), aramaico (parti di Daniele, Esdra e una parola in Genesi) e greco koinè (tutto il Nuovo Testamento).", ru:"Библия была изначально написана на трёх языках: иврите (большая часть ВЗ), арамейском (части Даниила, Ездры и одно слово в Бытии) и греческом койне (весь Новый Завет)." },
+    ref: "João 19:20"
+  },
+  {
+    icon: "🌺",
+    cat: { pt:"Mulheres", en:"Women", es:"Mujeres", fr:"Femmes", it:"Donne", ru:"Женщины" },
+    title: { pt:"A Mulher Virtuosa de Provérbios 31", en:"The Virtuous Woman of Proverbs 31", es:"La Mujer Virtuosa de Proverbios 31", fr:"La Femme Vertueuse des Proverbes 31", it:"La Donna Virtuosa dei Proverbi 31", ru:"Добродетельная Женщина из Притч 31" },
+    body: { pt:"Provérbios 31:10-31 descreve a mulher virtuosa em 22 versículos — um por cada letra do alfabeto hebraico (acróstico). Ela é empreendedora, cuidadosa, sábia e temente a Deus, sendo o modelo bíblico da mulher cristã.", en:"Proverbs 31:10-31 describes the virtuous woman in 22 verses — one for each letter of the Hebrew alphabet (acrostic). She is entrepreneurial, caring, wise, and God-fearing, being the biblical model of the Christian woman.", es:"Proverbios 31:10-31 describe a la mujer virtuosa en 22 versículos — uno por cada letra del alfabeto hebreo (acróstico). Es emprendedora, cuidadosa, sabia y temerosa de Dios, siendo el modelo bíblico de la mujer cristiana.", fr:"Proverbes 31:10-31 décrit la femme vertueuse en 22 versets — un pour chaque lettre de l'alphabet hébreu (acrostiche). Elle est entreprenante, attentionnée, sage et craignant Dieu, étant le modèle biblique de la femme chrétienne.", it:"Proverbi 31:10-31 descrive la donna virtuosa in 22 versetti — uno per ogni lettera dell'alfabeto ebraico (acrostico). È intraprendente, premurosa, saggia e timorata di Dio, essendo il modello biblico della donna cristiana.", ru:"Притчи 31:10-31 описывают добродетельную женщину в 22 стихах — по одному на каждую букву еврейского алфавита (акростих). Она предприимчива, заботлива, мудра и боится Бога — это библейский образец христианской женщины." },
+    ref: "Provérbios 31:10"
+  },
+  {
+    icon: "🕊️",
+    cat: { pt:"Jesus", en:"Jesus", es:"Jesús", fr:"Jésus", it:"Gesù", ru:"Иисус" },
+    title: { pt:"A Grande Comissão", en:"The Great Commission", es:"La Gran Comisión", fr:"La Grande Mission", it:"La Grande Commissione", ru:"Великое Поручение" },
+    body: { pt:"A Grande Comissão, em Mateus 28:19-20, é o último mandamento de Jesus antes de ascender ao céu. Ele ordenou seus discípulos a irem por todo o mundo, fazendo discípulos de todas as nações, batizando e ensinando.", en:"The Great Commission, in Matthew 28:19-20, is Jesus's last commandment before ascending to heaven. He commanded his disciples to go into all the world, making disciples of all nations, baptizing and teaching.", es:"La Gran Comisión, en Mateo 28:19-20, es el último mandamiento de Jesús antes de ascender al cielo. Ordenó a sus discípulos que fueran por todo el mundo, haciendo discípulos de todas las naciones, bautizando y enseñando.", fr:"La Grande Mission, en Matthieu 28:19-20, est le dernier commandement de Jésus avant de monter au ciel. Il a ordonné à ses disciples d'aller dans le monde entier, faire des disciples de toutes les nations, en les baptisant et en les enseignant.", it:"La Grande Commissione, in Matteo 28:19-20, è l'ultimo comandamento di Gesù prima di salire al cielo. Ordinò ai suoi discepoli di andare in tutto il mondo, fare discepoli di tutte le nazioni, battezzandoli e insegnando loro.", ru:"Великое поручение в Евангелии от Матфея 28:19-20 — последняя заповедь Иисуса перед вознесением на небо. Он повелел ученикам идти по всему миру, делая учеников из всех народов, крестя и уча их." },
+    ref: "Mateus 28:19-20"
+  },
+  {
+    icon: "🗓️",
+    cat: { pt:"Estrutura", en:"Structure", es:"Estructura", fr:"Structure", it:"Struttura", ru:"Структура" },
+    title: { pt:"783.137 Palavras na Bíblia", en:"783,137 Words in the Bible", es:"783.137 Palabras en la Biblia", fr:"783 137 Mots dans la Bible", it:"783.137 Parole nella Bibbia", ru:"783 137 Слов в Библии" },
+    body: { pt:"A versão King James da Bíblia contém aproximadamente 783.137 palavras. Se você lesse 10 minutos por dia, levaria cerca de um ano para ler toda a Bíblia. A maioria das pessoas consegue ler em cerca de 70 horas.", en:"The King James Version of the Bible contains approximately 783,137 words. If you read for 10 minutes a day, it would take about a year to read the entire Bible. Most people can read it in about 70 hours.", es:"La versión King James de la Biblia contiene aproximadamente 783.137 palabras. Si leyeras 10 minutos al día, tardarías aproximadamente un año en leer toda la Biblia. La mayoría de las personas puede leerla en unas 70 horas.", fr:"La version King James de la Bible contient environ 783 137 mots. Si vous lisez 10 minutes par jour, il vous faudrait environ un an pour lire toute la Bible. La plupart des gens peuvent la lire en environ 70 heures.", it:"La versione King James della Bibbia contiene circa 783.137 parole. Se si leggesse 10 minuti al giorno, ci vorrebbero circa un anno per leggere tutta la Bibbia. La maggior parte delle persone riesce a leggerla in circa 70 ore.", ru:"Версия Библии King James содержит около 783 137 слов. При чтении по 10 минут в день на прочтение всей Библии ушёл бы примерно год. Большинство людей могут прочитать её примерно за 70 часов." },
+    ref: "Josué 1:8"
+  },
+  {
+    icon: "⚡",
+    cat: { pt:"Profecia", en:"Prophecy", es:"Profecía", fr:"Prophétie", it:"Profezia", ru:"Пророчество" },
+    title: { pt:"+300 Profecias Cumpridas por Jesus", en:"+300 Prophecies Fulfilled by Jesus", es:"+300 Profecías Cumplidas por Jesús", fr:"+300 Prophéties Accomplies par Jésus", it:"+300 Profezie Adempiute da Gesù", ru:"+300 Пророчеств, Исполненных Иисусом" },
+    body: { pt:"Mais de 300 profecias do Antigo Testamento foram cumpridas na vida de Jesus Cristo — incluindo seu nascimento em Belém, a fuga para o Egito, a entrada em Jerusalém em um jumento e sua ressurreição.", en:"More than 300 Old Testament prophecies were fulfilled in the life of Jesus Christ — including his birth in Bethlehem, the flight to Egypt, the entry into Jerusalem on a donkey, and his resurrection.", es:"Más de 300 profecías del Antiguo Testamento se cumplieron en la vida de Jesucristo — incluyendo su nacimiento en Belén, la huida a Egipto, la entrada en Jerusalén en un burro y su resurrección.", fr:"Plus de 300 prophéties de l'Ancien Testament ont été accomplies dans la vie de Jésus-Christ — notamment sa naissance à Bethléem, la fuite en Égypte, l'entrée à Jérusalem sur un âne et sa résurrection.", it:"Più di 300 profezie dell'Antico Testamento si sono adempiute nella vita di Gesù Cristo — tra cui la sua nascita a Betlemme, la fuga in Egitto, l'ingresso a Gerusalemme su un asino e la sua risurrezione.", ru:"Более 300 ветхозаветных пророчеств исполнились в жизни Иисуса Христа — включая Его рождение в Вифлееме, бегство в Египет, вход в Иерусалим на осле и Его воскресение." },
+    ref: "Isaías 53"
+  },
+  {
+    icon: "🏺",
+    cat: { pt:"Arqueologia", en:"Archaeology", es:"Arqueología", fr:"Archéologie", it:"Archeologia", ru:"Археология" },
+    title: { pt:"Arqueologia Confirma a Bíblia", en:"Archaeology Confirms the Bible", es:"La Arqueología Confirma la Biblia", fr:"L'Archéologie Confirme la Bible", it:"L'Archeologia Conferma la Bibbia", ru:"Археология Подтверждает Библию" },
+    body: { pt:"Mais de 50 figuras históricas mencionadas na Bíblia foram confirmadas por evidências arqueológicas externas. Entre elas estão Pôncio Pilatos (inscrição de Cesareia), o rei Ezequias e o rei Davi (Estela de Tel Dan).", en:"More than 50 historical figures mentioned in the Bible have been confirmed by external archaeological evidence. Among them are Pontius Pilate (Caesarea inscription), King Hezekiah, and King David (Tel Dan Stele).", es:"Más de 50 figuras históricas mencionadas en la Biblia han sido confirmadas por evidencias arqueológicas externas. Entre ellas están Poncio Pilato (inscripción de Cesarea), el rey Ezequías y el rey David (Estela de Tel Dan).", fr:"Plus de 50 personnages historiques mentionnés dans la Bible ont été confirmés par des preuves archéologiques externes. Parmi eux figurent Ponce Pilate (inscription de Césarée), le roi Ézéchias et le roi David (stèle de Tel Dan).", it:"Più di 50 figure storiche menzionate nella Bibbia sono state confermate da prove archeologiche esterne. Tra esse vi sono Ponzio Pilato (iscrizione di Cesarea), il re Ezechia e il re Davide (stele di Tel Dan).", ru:"Более 50 исторических фигур, упомянутых в Библии, подтверждены внешними археологическими свидетельствами. Среди них — Понтий Пилат (надпись в Кесарии), царь Езекия и царь Давид (стела Тель-Дан)." },
+    ref: "Lucas 3:1"
+  },
+  {
+    icon: "🦅",
+    cat: { pt:"Natureza", en:"Nature", es:"Naturaleza", fr:"Nature", it:"Natura", ru:"Природа" },
+    title: { pt:"Animais na Bíblia", en:"Animals in the Bible", es:"Animales en la Biblia", fr:"Animaux dans la Bible", it:"Animali nella Bibbia", ru:"Животные в Библии" },
+    body: { pt:"A Bíblia menciona mais de 100 espécies de animais. O leão, símbolo de Judá, aparece mais de 150 vezes. A pomba representa o Espírito Santo. O cordeiro é a representação central de Jesus Cristo como o Sacrifício perfeito.", en:"The Bible mentions more than 100 species of animals. The lion, symbol of Judah, appears more than 150 times. The dove represents the Holy Spirit. The lamb is the central representation of Jesus Christ as the perfect Sacrifice.", es:"La Biblia menciona más de 100 especies de animales. El león, símbolo de Judá, aparece más de 150 veces. La paloma representa al Espíritu Santo. El cordero es la representación central de Jesucristo como el Sacrificio perfecto.", fr:"La Bible mentionne plus de 100 espèces d'animaux. Le lion, symbole de Juda, apparaît plus de 150 fois. La colombe représente le Saint-Esprit. L'agneau est la représentation centrale de Jésus-Christ comme le Sacrifice parfait.", it:"La Bibbia menziona più di 100 specie di animali. Il leone, simbolo di Giuda, compare più di 150 volte. La colomba rappresenta lo Spirito Santo. L'agnello è la rappresentazione centrale di Gesù Cristo come il Sacrificio perfetto.", ru:"В Библии упоминается более 100 видов животных. Лев, символ Иуды, встречается более 150 раз. Голубь символизирует Святого Духа. Ягнёнок — центральный образ Иисуса Христа как совершенной Жертвы." },
+    ref: "Apocalipse 5:5-6"
+  },
+  {
+    icon: "👁️",
+    cat: { pt:"Jesus", en:"Jesus", es:"Jesús", fr:"Jésus", it:"Gesù", ru:"Иисус" },
+    title: { pt:"Jesus: Filho do Homem e Filho de Deus", en:"Jesus: Son of Man and Son of God", es:"Jesús: Hijo del Hombre e Hijo de Dios", fr:"Jésus : Fils de l'Homme et Fils de Dieu", it:"Gesù: Figlio dell'Uomo e Figlio di Dio", ru:"Иисус: Сын Человеческий и Сын Божий" },
+    body: { pt:"Jesus chamou a si mesmo de 'Filho do Homem' mais de 80 vezes nos evangelhos — seu título preferido. Ao mesmo tempo, é chamado de 'Filho de Deus' mais de 40 vezes, afirmando sua natureza simultaneamente humana e divina.", en:"Jesus called himself 'Son of Man' more than 80 times in the Gospels — his preferred title. At the same time, he is called 'Son of God' more than 40 times, affirming his simultaneously human and divine nature.", es:"Jesús se llamó a sí mismo 'Hijo del Hombre' más de 80 veces en los evangelios — su título preferido. Al mismo tiempo, es llamado 'Hijo de Dios' más de 40 veces, afirmando su naturaleza simultáneamente humana y divina.", fr:"Jésus s'est appelé lui-même 'Fils de l'Homme' plus de 80 fois dans les Évangiles — son titre préféré. En même temps, il est appelé 'Fils de Dieu' plus de 40 fois, affirmant sa nature à la fois humaine et divine.", it:"Gesù si è definito 'Figlio dell'Uomo' più di 80 volte nei Vangeli — il suo titolo preferito. Al tempo stesso, è chiamato 'Figlio di Dio' più di 40 volte, affermando la sua natura simultaneamente umana e divina.", ru:"Иисус называл себя «Сын Человеческий» более 80 раз в Евангелиях — это был Его предпочтительный титул. В то же время Он называется «Сын Божий» более 40 раз, утверждая Свою одновременно человеческую и Божественную природу." },
+    ref: "João 3:16"
+  },
+  {
+    icon: "🌻",
+    cat: { pt:"Livros", en:"Books", es:"Libros", fr:"Livres", it:"Libri", ru:"Книги" },
+    title: { pt:"O Gênero Literário da Bíblia", en:"The Literary Genres of the Bible", es:"Los Géneros Literarios de la Biblia", fr:"Les Genres Littéraires de la Bible", it:"I Generi Letterari della Bibbia", ru:"Литературные Жанры Библии" },
+    body: { pt:"A Bíblia é uma biblioteca de gêneros literários: poesia (Salmos, Cantares), história (Josué, Reis), profecia (Isaías, Apocalipse), lei (Levítico), sabedoria (Provérbios, Jó), cartas (Paulo, Pedro) e narrativa de evangelhos.", en:"The Bible is a library of literary genres: poetry (Psalms, Song of Songs), history (Joshua, Kings), prophecy (Isaiah, Revelation), law (Leviticus), wisdom (Proverbs, Job), letters (Paul, Peter), and Gospel narrative.", es:"La Biblia es una biblioteca de géneros literarios: poesía (Salmos, Cantares), historia (Josué, Reyes), profecía (Isaías, Apocalipsis), ley (Levítico), sabiduría (Proverbios, Job), cartas (Pablo, Pedro) y narrativa de evangelios.", fr:"La Bible est une bibliothèque de genres littéraires : poésie (Psaumes, Cantique), histoire (Josué, Rois), prophétie (Ésaïe, Apocalypse), loi (Lévitique), sagesse (Proverbes, Job), lettres (Paul, Pierre) et narration des Évangiles.", it:"La Bibbia è una biblioteca di generi letterari: poesia (Salmi, Cantico), storia (Giosuè, Re), profezia (Isaia, Apocalisse), legge (Levitico), saggezza (Proverbi, Giobbe), lettere (Paolo, Pietro) e narrazione dei Vangeli.", ru:"Библия — это библиотека литературных жанров: поэзия (Псалмы, Песнь Песней), история (Иисус Навин, Цари), пророчество (Исаия, Откровение), закон (Левит), мудрость (Притчи, Иов), послания (Павел, Пётр) и евангельские повествования." },
+    ref: "2 Timóteo 3:16"
+  },
+  {
+    icon: "💎",
+    cat: { pt:"Enoque", en:"Enoch", es:"Enoc", fr:"Énoch", it:"Enoc", ru:"Енох" },
+    title: { pt:"Enoque Não Morreu", en:"Enoch Did Not Die", es:"Enoc No Murió", fr:"Énoch Ne Mourut Pas", it:"Enoc Non Morì", ru:"Енох Не Умер" },
+    body: { pt:"Enoque é um dos dois únicos seres humanos na Bíblia que não morreram — foi arrebatado por Deus. Gênesis 5:24 diz: 'andou Enoque com Deus; e não apareceu mais, porque Deus o tomou.' O outro é o profeta Elias.", en:"Enoch is one of only two human beings in the Bible who did not die — he was taken up by God. Genesis 5:24 says: 'Enoch walked with God; and he was not, for God took him.' The other is the prophet Elijah.", es:"Enoc es uno de los dos únicos seres humanos en la Biblia que no murieron — fue arrebatado por Dios. Génesis 5:24 dice: 'caminó Enoc con Dios, y desapareció, porque le llevó Dios.' El otro es el profeta Elías.", fr:"Énoch est l'un des deux seuls êtres humains dans la Bible qui ne sont pas morts — il fut enlevé par Dieu. Genèse 5:24 dit : 'Énoch marcha avec Dieu, puis il disparut, car Dieu le prit.' L'autre est le prophète Élie.", it:"Enoc è uno dei soli due esseri umani nella Bibbia che non morirono — fu preso da Dio. Genesi 5:24 dice: 'Enoc camminò con Dio, poi scomparve perché Dio lo prese.' L'altro è il profeta Elia.", ru:"Енох — один из двух людей в Библии, которые не умерли: он был взят Богом. Бытие 5:24 говорит: «И ходил Енох пред Богом; и не стало его, потому что Бог взял его». Вторым является пророк Илия." },
+    ref: "Gênesis 5:24"
+  },
+  {
+    icon: "🧪",
+    cat: { pt:"Ciência", en:"Science", es:"Ciencia", fr:"Science", it:"Scienza", ru:"Наука" },
+    title: { pt:"Ciência Avant-Garde na Bíblia", en:"Ahead of Science in the Bible", es:"La Biblia por Delante de la Ciencia", fr:"La Bible en Avance sur la Science", it:"La Bibbia in Anticipo sulla Scienza", ru:"Библия опережает Науку" },
+    body: { pt:"Levítico 17:11 afirma que 'a vida da carne está no sangue' — conhecimento médico confirmado apenas no século XVII. Jó 26:7 menciona que a Terra 'está suspensa no vazio', antecipando a astronomia moderna por séculos.", en:"Leviticus 17:11 states that 'the life of the flesh is in the blood' — medical knowledge confirmed only in the 17th century. Job 26:7 mentions that the Earth 'hangs over nothing', anticipating modern astronomy by centuries.", es:"Levítico 17:11 afirma que 'la vida de la carne está en la sangre' — conocimiento médico confirmado solo en el siglo XVII. Job 26:7 menciona que la Tierra 'está suspendida en el vacío', anticipando la astronomía moderna por siglos.", fr:"Lévitique 17:11 affirme que 'la vie de la chair est dans le sang' — une connaissance médicale confirmée seulement au XVIIe siècle. Job 26:7 mentionne que la Terre 'est suspendue dans le vide', anticipant l'astronomie moderne de plusieurs siècles.", it:"Levitico 17:11 afferma che 'la vita della carne è nel sangue' — conoscenza medica confermata solo nel XVII secolo. Giobbe 26:7 menziona che la Terra 'è sospesa nel vuoto', anticipando l'astronomia moderna di secoli.", ru:"Левит 17:11 утверждает, что «жизнь тела — в крови» — медицинское знание, подтверждённое лишь в XVII веке. Иов 26:7 упоминает, что Земля «висит ни на чём», предвосхищая современную астрономию на столетия." },
+    ref: "Jó 26:7"
+  },
+  {
+    icon: "🏆",
+    cat: { pt:"Personagens", en:"Characters", es:"Personajes", fr:"Personnages", it:"Personaggi", ru:"Персонажи" },
+    title: { pt:"Abraão: Pai de Três Religiões", en:"Abraham: Father of Three Religions", es:"Abraham: Padre de Tres Religiones", fr:"Abraham : Père de Trois Religions", it:"Abramo: Padre di Tre Religioni", ru:"Авраам: Отец Трёх Религий" },
+    body: { pt:"Abraão é considerado o pai espiritual do judaísmo, do cristianismo e do islamismo. Na Bíblia Protestante, ele é o modelo supremo de fé — um homem que obedeceu a Deus ao deixar sua terra e ao estar disposto a sacrificar seu único filho.", en:"Abraham is considered the spiritual father of Judaism, Christianity, and Islam. In the Protestant Bible, he is the supreme model of faith — a man who obeyed God by leaving his land and being willing to sacrifice his only son.", es:"Abraham es considerado el padre espiritual del judaísmo, el cristianismo y el islamismo. En la Biblia Protestante, es el modelo supremo de fe — un hombre que obedeció a Dios al dejar su tierra y estar dispuesto a sacrificar a su único hijo.", fr:"Abraham est considéré comme le père spirituel du judaïsme, du christianisme et de l'islam. Dans la Bible Protestante, il est le modèle suprême de la foi — un homme qui a obéi à Dieu en quittant son pays et en étant prêt à sacrifier son fils unique.", it:"Abramo è considerato il padre spirituale dell'ebraismo, del cristianesimo e dell'islam. Nella Bibbia Protestante, è il modello supremo di fede — un uomo che obbedì a Dio lasciando la sua terra ed essendo disposto a sacrificare il suo unico figlio.", ru:"Авраам считается духовным отцом иудаизма, христианства и ислама. В Протестантской Библии он является высшим образцом веры — человеком, который повиновался Богу, покинув свою землю и будучи готов пожертвовать единственным сыном." },
+    ref: "Romanos 4:3"
+  },
+  {
+    icon: "🕍",
+    cat: { pt:"Templos", en:"Temples", es:"Templos", fr:"Temples", it:"Templi", ru:"Храмы" },
+    title: { pt:"O Templo de Salomão", en:"Solomon's Temple", es:"El Templo de Salomón", fr:"Le Temple de Salomon", it:"Il Tempio di Salomone", ru:"Храм Соломона" },
+    body: { pt:"O Templo de Salomão levou 7 anos para ser construído e foi revestido de ouro puro. Seu Santo dos Santos continha a Arca da Aliança. Foi destruído pelos babilônios em 586 a.C. e depois reconstruído pelo rei Zorobabel.", en:"Solomon's Temple took 7 years to build and was lined with pure gold. Its Holy of Holies contained the Ark of the Covenant. It was destroyed by the Babylonians in 586 BC and later rebuilt by King Zerubbabel.", es:"El Templo de Salomón tardó 7 años en construirse y estaba revestido de oro puro. Su Santo de los Santos contenía el Arca del Pacto. Fue destruido por los babilonios en el 586 a.C. y luego reconstruido por el rey Zorobabel.", fr:"Le Temple de Salomon a pris 7 ans à construire et était recouvert d'or pur. Son Saint des Saints contenait l'Arche de l'Alliance. Il fut détruit par les Babyloniens en 586 av. J.-C. puis reconstruit par le roi Zorobabel.", it:"Il Tempio di Salomone impiegò 7 anni per essere costruito ed era rivestito di oro puro. Il suo Santo dei Santi conteneva l'Arca dell'Alleanza. Fu distrutto dai Babilonesi nel 586 a.C. e poi ricostruito dal re Zorobabele.", ru:"Храм Соломона строился 7 лет и был облицован чистым золотом. В его Святом Святых находился Ковчег Завета. Он был разрушен вавилонянами в 586 г. до н.э. и впоследствии восстановлен царём Зоровавелем." },
+    ref: "1 Reis 6:38"
+  },
+  {
+    icon: "🌠",
+    cat: { pt:"Nomes", en:"Names", es:"Nombres", fr:"Noms", it:"Nomi", ru:"Имена" },
+    title: { pt:"O Nome 'Bíblia'", en:"The Name 'Bible'", es:"El Nombre 'Biblia'", fr:"Le Nom 'Bible'", it:"Il Nome 'Bibbia'", ru:"Имя «Библия»" },
+    body: { pt:"A palavra 'Bíblia' vem do grego 'Biblia', que significa 'livros'. Esse termo vem de 'Byblos', o nome da cidade fenícia famosa pelo comércio de papiro, material em que se escrevia na Antiguidade.", en:"The word 'Bible' comes from the Greek 'Biblia', meaning 'books'. This term comes from 'Byblos', the name of the Phoenician city famous for the papyrus trade, the material on which people wrote in antiquity.", es:"La palabra 'Biblia' proviene del griego 'Biblia', que significa 'libros'. Este término proviene de 'Byblos', el nombre de la ciudad fenicia famosa por el comercio del papiro, el material en el que se escribía en la Antigüedad.", fr:"Le mot 'Bible' vient du grec 'Biblia', qui signifie 'livres'. Ce terme vient de 'Byblos', nom de la ville phénicienne célèbre pour son commerce de papyrus, le matériau sur lequel on écrivait dans l'Antiquité.", it:"La parola 'Bibbia' deriva dal greco 'Biblia', che significa 'libri'. Questo termine deriva da 'Byblos', il nome della città fenicia famosa per il commercio del papiro, il materiale su cui si scriveva nell'antichità.", ru:"Слово «Библия» происходит от греческого «Biblia», означающего «книги». Это слово восходит к «Библос» — названию финикийского города, знаменитого торговлей папирусом, на котором писали в древности." },
+    ref: "Lucas 4:17"
+  },
+  {
+    icon: "⭐",
+    cat: { pt:"Natividade", en:"Nativity", es:"Natividad", fr:"Nativité", it:"Natività", ru:"Рождество" },
+    title: { pt:"Os Magos do Oriente", en:"The Magi from the East", es:"Los Magos de Oriente", fr:"Les Mages d'Orient", it:"I Magi dall'Oriente", ru:"Волхвы с Востока" },
+    body: { pt:"Contràriamente ao que muitos pensam, a Bíblia nunca diz que eram três magos — apenas que trouxeram três presentes. Tampouco diz que eram reis. Eles visitaram Jesus numa casa, não num estábulo, possivelmente até 2 anos após o nascimento.", en:"Contrary to popular belief, the Bible never says there were three wise men — only that they brought three gifts. Nor does it say they were kings. They visited Jesus in a house, not a stable, possibly up to 2 years after his birth.", es:"Contrariamente a lo que muchos creen, la Biblia nunca dice que eran tres magos — solo que trajeron tres regalos. Tampoco dice que eran reyes. Visitaron a Jesús en una casa, no en un establo, posiblemente hasta 2 años después del nacimiento.", fr:"Contrairement aux idées reçues, la Bible ne dit jamais qu'il y avait trois mages — seulement qu'ils apportèrent trois cadeaux. Elle ne dit pas non plus qu'ils étaient rois. Ils rendirent visite à Jésus dans une maison, pas dans une étable, peut-être jusqu'à 2 ans après sa naissance.", it:"Contrariamente a quanto molti pensano, la Bibbia non dice mai che erano tre magi — solo che portarono tre doni. Né dice che erano re. Visitarono Gesù in una casa, non in una stalla, forse fino a 2 anni dopo la sua nascita.", ru:"Вопреки расхожему мнению, Библия никогда не говорит, что волхвов было трое — лишь то, что они принесли три дара. Также не утверждается, что они были царями. Они посетили Иисуса в доме, а не в хлеву, возможно, спустя до 2 лет после рождения." },
+    ref: "Mateus 2:11"
+  },
+  {
+    icon: "🦋",
+    cat: { pt:"Ressurreição", en:"Resurrection", es:"Resurrección", fr:"Résurrection", it:"Risurrezione", ru:"Воскресение" },
+    title: { pt:"Ressurreições na Bíblia", en:"Resurrections in the Bible", es:"Resurrecciones en la Biblia", fr:"Résurrections dans la Bible", it:"Resurrezioni nella Bibbia", ru:"Воскресения в Библии" },
+    body: { pt:"A Bíblia registra pelo menos 9 ressurreições de mortos além da de Jesus: filho da viúva de Sarepta (Elias), filho da sunamita (Eliseu), homem que tocou nos ossos de Eliseu, filha de Jairo, filho da viúva de Naim, Lázaro e outros em Mateus 27.", en:"The Bible records at least 9 resurrections of the dead besides Jesus's: the widow of Zarephath's son (Elijah), the Shunammite's son (Elisha), the man who touched Elisha's bones, Jairus's daughter, the widow of Nain's son, Lazarus, and others in Matthew 27.", es:"La Biblia registra al menos 9 resurrecciones de muertos además de la de Jesús: el hijo de la viuda de Sarepta (Elías), el hijo de la sunamita (Eliseo), el hombre que tocó los huesos de Eliseo, la hija de Jairo, el hijo de la viuda de Naín, Lázaro y otros en Mateo 27.", fr:"La Bible enregistre au moins 9 résurrections de morts en dehors de celle de Jésus : le fils de la veuve de Sarepta (Élie), le fils de la Sunamite (Élisée), l'homme qui toucha les os d'Élisée, la fille de Jaïrus, le fils de la veuve de Naïn, Lazare et d'autres dans Matthieu 27.", it:"La Bibbia registra almeno 9 resurrezioni di morti oltre a quella di Gesù: il figlio della vedova di Sarepta (Elia), il figlio della Sunammita (Eliseo), l'uomo che toccò le ossa di Eliseo, la figlia di Giairo, il figlio della vedova di Naim, Lazzaro e altri in Matteo 27.", ru:"Библия фиксирует как минимум 9 воскресений из мёртвых помимо воскресения Иисуса: сын сарептской вдовы (Илия), сын сонамитянки (Елисей), человек, коснувшийся костей Елисея, дочь Иаира, сын наинской вдовы, Лазарь и другие в Матфея 27." },
+    ref: "João 11:25"
+  },
+  {
+    icon: "🌊",
+    cat: { pt:"Milagres", en:"Miracles", es:"Milagros", fr:"Miracles", it:"Miracoli", ru:"Чудеса" },
+    title: { pt:"O Primeiro Milagre de Jesus", en:"Jesus's First Miracle", es:"El Primer Milagro de Jesús", fr:"Le Premier Miracle de Jésus", it:"Il Primo Miracolo di Gesù", ru:"Первое Чудо Иисуса" },
+    body: { pt:"O primeiro milagre de Jesus registrado nos evangelhos foi transformar água em vinho nas bodas de Caná, registrado somente por João. Maria, sua mãe, pediu que Ele agisse. Jesus produziu cerca de 600 litros de vinho — da melhor qualidade.", en:"Jesus's first recorded miracle in the Gospels was turning water into wine at the wedding in Cana, recorded only by John. Mary, his mother, asked him to act. Jesus produced about 600 liters of wine — of the finest quality.", es:"El primer milagro de Jesús registrado en los evangelios fue convertir el agua en vino en las bodas de Caná, registrado solo por Juan. María, su madre, le pidió que actuara. Jesús produjo unos 600 litros de vino — de la mejor calidad.", fr:"Le premier miracle de Jésus consigné dans les Évangiles fut de changer l'eau en vin lors des noces de Cana, rapporté uniquement par Jean. Marie, sa mère, lui demanda d'agir. Jésus produisit environ 600 litres de vin — de la meilleure qualité.", it:"Il primo miracolo di Gesù registrato nei Vangeli fu trasformare l'acqua in vino alle nozze di Cana, riportato solo da Giovanni. Maria, sua madre, gli chiese di agire. Gesù produsse circa 600 litri di vino — della migliore qualità.", ru:"Первое записанное чудо Иисуса в Евангелиях — превращение воды в вино на свадьбе в Кане, зафиксированное только Иоанном. Мария, Его мать, попросила Его вмешаться. Иисус произвёл около 600 литров вина — наивысшего качества." },
+    ref: "João 2:1-11"
+  },
+  {
+    icon: "📔",
+    cat: { pt:"Atos", en:"Acts", es:"Hechos", fr:"Actes", it:"Atti", ru:"Деяния" },
+    title: { pt:"Atos: A História da Igreja Primitiva", en:"Acts: History of the Early Church", es:"Hechos: Historia de la Iglesia Primitiva", fr:"Actes : Histoire de l'Église Primitive", it:"Atti: Storia della Chiesa Primitiva", ru:"Деяния: История Ранней Церкви" },
+    body: { pt:"O livro de Atos dos Apóstolos, escrito por Lucas, cobre aproximadamente 30 anos de história da Igreja primitiva (33-62 d.C.). Narra o nascimento da Igreja no Pentecostes, as missões de Paulo e a expansão do Evangelho até Roma.", en:"The book of Acts, written by Luke, covers approximately 30 years of early Church history (33-62 AD). It narrates the birth of the Church at Pentecost, Paul's missions, and the expansion of the Gospel to Rome.", es:"El libro de Hechos de los Apóstoles, escrito por Lucas, cubre aproximadamente 30 años de historia de la Iglesia primitiva (33-62 d.C.). Narra el nacimiento de la Iglesia en Pentecostés, las misiones de Pablo y la expansión del Evangelio hasta Roma.", fr:"Le livre des Actes des Apôtres, écrit par Luc, couvre environ 30 ans d'histoire de l'Église primitive (33-62 apr. J.-C.). Il raconte la naissance de l'Église à la Pentecôte, les missions de Paul et l'expansion de l'Évangile jusqu'à Rome.", it:"Il libro degli Atti degli Apostoli, scritto da Luca, copre circa 30 anni di storia della Chiesa primitiva (33-62 d.C.). Narra la nascita della Chiesa a Pentecoste, le missioni di Paolo e l'espansione del Vangelo fino a Roma.", ru:"Книга Деяний Апостолов, написанная Лукой, охватывает около 30 лет истории ранней Церкви (33–62 гг. н.э.). В ней рассказывается о рождении Церкви в Пятидесятницу, миссиях Павла и распространении Евангелия до Рима." },
+    ref: "Atos 1:8"
+  },
+  {
+    icon: "🌈",
+    cat: { pt:"Alianças", en:"Covenants", es:"Pactos", fr:"Alliances", it:"Alleanze", ru:"Заветы" },
+    title: { pt:"O Arco-Íris: Aliança de Deus", en:"The Rainbow: God's Covenant", es:"El Arcoíris: Pacto de Dios", fr:"L'Arc-en-Ciel : Alliance de Dieu", it:"L'Arcobaleno: Alleanza di Dio", ru:"Радуга: Завет Бога" },
+    body: { pt:"Após o dilúvio, Deus estabeleceu uma aliança com Noé e toda a criação, usando o arco-íris como sinal eterno de que nunca mais destruiria a terra com um dilúvio. Esta é a primeira aliança formal de Deus com a humanidade na Bíblia.", en:"After the flood, God established a covenant with Noah and all creation, using the rainbow as an eternal sign that He would never again destroy the earth with a flood. This is the first formal covenant of God with humanity in the Bible.", es:"Después del diluvio, Dios estableció un pacto con Noé y toda la creación, usando el arcoíris como señal eterna de que nunca más destruiría la tierra con un diluvio. Este es el primer pacto formal de Dios con la humanidad en la Biblia.", fr:"Après le déluge, Dieu établit une alliance avec Noé et toute la création, utilisant l'arc-en-ciel comme signe éternel qu'Il ne détruirait plus jamais la terre par un déluge. C'est la première alliance formelle de Dieu avec l'humanité dans la Bible.", it:"Dopo il diluvio, Dio stabilì un'alleanza con Noè e tutta la creazione, usando l'arcobaleno come segno eterno che non avrebbe mai più distrutto la terra con un diluvio. Questa è la prima alleanza formale di Dio con l'umanità nella Bibbia.", ru:"После потопа Бог заключил завет с Ноем и всем творением, используя радугу как вечный знак того, что Он никогда больше не уничтожит землю потопом. Это первый формальный завет Бога с человечеством в Библии." },
+    ref: "Gênesis 9:13"
+  },
+  {
+    icon: "🎁",
+    cat: { pt:"João 3:16", en:"John 3:16", es:"Juan 3:16", fr:"Jean 3:16", it:"Giovanni 3:16", ru:"Иоанна 3:16" },
+    title: { pt:"O Versículo Mais Famoso", en:"The Most Famous Verse", es:"El Versículo Más Famoso", fr:"Le Verset le Plus Célèbre", it:"Il Versetto Più Famoso", ru:"Самый Известный Стих" },
+    body: { pt:"João 3:16 é considerado o 'Evangelho em miniatura': 'Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.' Resume toda a teologia cristã.", en:"John 3:16 is considered the 'Gospel in miniature': 'For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.' It summarizes all of Christian theology.", es:"Juan 3:16 es considerado el 'Evangelio en miniatura': 'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.' Resume toda la teología cristiana.", fr:"Jean 3:16 est considéré comme l'«Évangile en miniature» : «Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.» Il résume toute la théologie chrétienne.", it:"Giovanni 3:16 è considerato il 'Vangelo in miniatura': 'Perché Dio ha tanto amato il mondo, che ha dato il suo unigenito Figlio, affinché chiunque crede in lui non perisca, ma abbia vita eterna.' Riassume tutta la teologia cristiana.", ru:"Иоанна 3:16 считается «Евангелием в миниатюре»: «Ибо так возлюбил Бог мир, что отдал Сына Своего единородного, дабы всякий верующий в Него не погиб, но имел жизнь вечную». Это краткое изложение всей христианской теологии." },
+    ref: "João 3:16"
+  }
+];
+
+/* ═══════════════════════════════════════════════════════
+   I18N — textos da interface
+   ═══════════════════════════════════════════════════════ */
+const i18n = {
+  pt: {
+    tagline: "Curiosidades Bíblicas · Sola Scriptura",
+    hero_verse: '"A tua palavra é lâmpada que guia os meus passos e luz que ilumina o meu caminho."',
+    section_title: "50 Curiosidades Bíblicas",
+    search_placeholder: "Buscar curiosidade…",
+    footer_text: '"Porque a palavra de Deus é viva e eficaz, e mais cortante do que qualquer espada de dois gumes." · Hebreus 4:12\n\nFeito com ❤ · Sola Scriptura · Bíblia Protestante · 66 Livros',
+    no_results: "Nenhuma curiosidade encontrada.",
+  },
+  en: {
+    tagline: "Biblical Curiosities · Sola Scriptura",
+    hero_verse: '"Thy word is a lamp unto my feet, and a light unto my path."',
+    section_title: "50 Biblical Curiosities",
+    search_placeholder: "Search curiosities…",
+    footer_text: '"For the word of God is living and powerful, sharper than any two-edged sword." · Hebrews 4:12\n\nBuilt with ❤ · Sola Scriptura · Protestant Bible · 66 Books',
+    no_results: "No curiosities found.",
+  },
+  es: {
+    tagline: "Curiosidades Bíblicas · Sola Scriptura",
+    hero_verse: '"Tu palabra es una lámpara a mis pies y una luz en mi camino."',
+    section_title: "50 Curiosidades Bíblicas",
+    search_placeholder: "Buscar curiosidad…",
+    footer_text: '"Porque la palabra de Dios es viva y eficaz, y más cortante que toda espada de dos filos." · Hebreos 4:12\n\nHecho con ❤ · Sola Scriptura · Biblia Protestante · 66 Libros',
+    no_results: "No se encontraron curiosidades.",
+  },
+  fr: {
+    tagline: "Curiosités Bibliques · Sola Scriptura",
+    hero_verse: '"Ta parole est une lampe à mes pieds, et une lumière sur mon sentier."',
+    section_title: "50 Curiosités Bibliques",
+    search_placeholder: "Rechercher…",
+    footer_text: '"Car la parole de Dieu est vivante et efficace, plus tranchante qu\'une épée à deux tranchants." · Hébreux 4:12\n\nFait avec ❤ · Sola Scriptura · Bible Protestante · 66 Livres',
+    no_results: "Aucune curiosité trouvée.",
+  },
+  it: {
+    tagline: "Curiosità Bibliche · Sola Scriptura",
+    hero_verse: '"La tua parola è una lampada ai miei piedi e una luce sul mio cammino."',
+    section_title: "50 Curiosità Bibliche",
+    search_placeholder: "Cerca curiosità…",
+    footer_text: '"Poiché la parola di Dio è vivente ed efficace, e più affilata di qualsiasi spada a doppio taglio." · Ebrei 4:12\n\nFatto con ❤ · Sola Scriptura · Bibbia Protestante · 66 Libri',
+    no_results: "Nessuna curiosità trovata.",
+  },
+  ru: {
+    tagline: "Библейские Факты · Sola Scriptura",
+    hero_verse: '"Слово Твоё — светильник ноге моей и свет стезе моей."',
+    section_title: "50 Библейских Фактов",
+    search_placeholder: "Поиск фактов…",
+    footer_text: '"Ибо слово Божие живо и действенно, и острее всякого меча обоюдоострого." · Евреям 4:12\n\nСделано с ❤ · Sola Scriptura · Протестантская Библия · 66 Книг',
+    no_results: "Факты не найдены.",
+  },
+};
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════ */
+let currentLang = 'pt';
+
+/* ═══════════════════════════════════════════════════════
+   INTRO / OPEN
+   ═══════════════════════════════════════════════════════ */
+function openSite() {
+  const book = document.getElementById('theBook');
+  book.classList.add('open');
+  setTimeout(() => {
+    document.getElementById('intro-overlay').classList.add('hidden');
+    document.getElementById('main-content').style.display = 'block';
+    renderCards();
+    updateUI();
+    document.getElementById('main-content').style.animation = 'cardIn 0.6s ease';
+  }, 1400);
+}
+
+/* Trigger book open animation after short delay */
+setTimeout(() => {}, 500);
+
+/* ═══════════════════════════════════════════════════════
+   RENDER CARDS
+   ═══════════════════════════════════════════════════════ */
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = '';
+  curiosities.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.dataset.index = i;
+    div.style.animationDelay = `${(i % 10) * 50}ms`;
+    div.innerHTML = `
+      <div class="card-texture"></div>
+      <span class="card-number">${String(i+1).padStart(2,'0')}</span>
+      <span class="card-icon">${c.icon}</span>
+      <span class="card-category">${c.cat[currentLang]}</span>
+      <div class="card-title">${c.title[currentLang]}</div>
+      <div class="card-body">${c.body[currentLang]}</div>
+      <div class="card-ref">✝ ${c.ref}</div>
+    `;
+    grid.appendChild(div);
+  });
+  updateCount(curiosities.length);
+}
+
+/* ═══════════════════════════════════════════════════════
+   FILTER
+   ═══════════════════════════════════════════════════════ */
+function filterCards() {
+  const q = document.getElementById('searchBox').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.card');
+  let visible = 0;
+
+  // Remove old no-results
+  const old = document.getElementById('noResults');
+  if (old) old.remove();
+
+  cards.forEach((card, i) => {
+    const c = curiosities[i];
+    const text = [
+      c.cat[currentLang], c.title[currentLang], c.body[currentLang], c.ref
+    ].join(' ').toLowerCase();
+    if (!q || text.includes(q)) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  if (visible === 0) {
+    const div = document.createElement('div');
+    div.id = 'noResults';
+    div.className = 'no-results';
+    div.innerHTML = `<span>✝</span>${i18n[currentLang].no_results}`;
+    document.getElementById('cardsGrid').appendChild(div);
+  }
+
+  updateCount(visible);
+}
+
+function updateCount(n) {
+  document.getElementById('countBadge').textContent = `${n} / 50`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LANGUAGE
+   ═══════════════════════════════════════════════════════ */
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  // Update buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+
+  // Re-render cards
+  renderCards();
+  filterCards();
+
+  // Update i18n elements
+  updateUI();
+}
+
+function updateUI() {
+  const t = i18n[currentLang];
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key]) el.textContent = t[key];
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (t[key]) el.placeholder = t[key];
+  });
+
+  // Active lang button
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === currentLang);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL TOP
+   ═══════════════════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+/* Init lang buttons active on PT */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('.lang-btn').classList.add('active');
+});
+</script>
+</body>
+</html>
